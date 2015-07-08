@@ -1,7 +1,6 @@
-MappingMaster is an open source library that can be used to transform the content of spreadsheets to OWL ontologies. It has two primary
-components:
+MappingMaster is an open source library that can be used to transform the content of spreadsheets to OWL ontologies. It has two primary components:
 
-  * '''Domain Specific Language''' Mappings in MappingMaster are specified using a domain specific language (DSL). This DSL is documented [XXX here]. 
+  * ''Domain Specific Language'' Mappings in MappingMaster are specified using a domain specific language (DSL). This DSL is documented [XXX here]. 
   * '''MappingMaster Tab''' A graphical user interface for defining, managing, and executing mappings defined using this DSL is also provided. It is documented [XXX here]. 
 
 ## Publications

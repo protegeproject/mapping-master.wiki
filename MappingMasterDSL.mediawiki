@@ -10,7 +10,7 @@ For example, a Manchester Syntax declaration of an OWL named class
 <tt>Gum</tt> that is a subclass of a named class called <tt>Product</tt> can
 be written using using a class declaration clause as:
 
-  '''Class:''' Gum '''SubClassOf:''' Product 
+  Class: Gum SubClassOf: Product 
 
 The MappingMaster DSL extends the Manchester Syntax to support references to
 spreadsheet content in these declarations. MappingMaster introduces a new
@@ -70,7 +70,7 @@ For example, a MappingMaster expression to declare that a class
 <tt>FlavouredGum</tt> is a subclass of the class named by the contents of cell
 B4 can be written:
 
-  '''Class:''' FlavouredGum '''SubClassOf:''' @B4 
+  Class: FlavouredGum SubClassOf: @B4 
 
 When processed, this expression will create an OWL named class using the
 contents of cell B4 ("Gum") as the class name and declare
@@ -83,7 +83,7 @@ existing entities.
 A similar expression to declare that the class <tt>SalesItem</tt> is
 equivalent to the class named by the contents of cell B4 can be written:
 
-  '''Class:''' SalesItem '''EquivalentTo:''' @B4 
+  Class: SalesItem EquivalentTo: @B4 
 
 The Manchester Syntax also supports an individual declaration clause for
 declaring individuals; property values can be associated with the declared
@@ -94,7 +94,7 @@ For example, an expression to specify that an individual created from the
 contents of cell D2 ("CA") has a value of "California" for a data property
 value <tt>hasStateName</tt> can be written:
 
-  '''Individual:''' @D2 '''Facts:''' hasStateName "California" 
+  Individual: @D2 Facts: hasStateName "California" 
 
 Here, an individual will <tt>CA</tt> be created if necessary and associated
 with the data property <tt>hasStateName</tt>, which will be given the string
@@ -107,12 +107,12 @@ For example, an existing string data type annotation property called
 <tt>hasSource</tt> can be used to associated the above declared California
 individual with the source document as follows:
 
-  '''Individual:''' @D2 '''Facts:''' hasStateName "California" '''Annotations:''' hasSource "DMV Spreadsheet 12/12/2010" 
+  Individual: @D2 Facts: hasStateName "California" Annotations: hasSource "DMV Spreadsheet 12/12/2010" 
 
 Classes or properties can be annotated in the same way. For example, a class
 can be annotated with the <tt>hasSource</tt> annotation property as follows:
 
-  '''Class:''' @D2 '''Annotations:''' hasSource "DMV Spreadsheet 12/12/2010" 
+  Class: @D2 Annotations: hasSource "DMV Spreadsheet 12/12/2010" 
 
 The Manchester Syntax also supports the use of OWL class expressions. In
 general, a class expression may occur anywhere a named class can occur.
@@ -122,7 +122,7 @@ class <tt>Sale</tt> used the contents of cell D4 as the filler of an
 <tt>owl:HasValue</tt> axiom with the property <tt>hasAmount</tt> can be
 written:
 
-  '''Class:''' Sale '''SubClassOf:''' (hasAmount value @D4) 
+  Class: Sale SubClassOf: (hasAmount value @D4) 
 
 In general, OWL entities named explicitly in a MappingMaster expression must
 already exist in the target ontology. In these examples, the classes
@@ -151,12 +151,12 @@ keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, and
 Using this specification, the above drug declaration, for example, can be
 written:
 
-  '''Class:''' @A5('''Class''') '''SubClassOf:''' Drug 
+  Class: @A5(Class) SubClassOf: Drug 
 
 A declaration of an individual from cell B5 with an associated property value
 from cell C5 that is of type float can be specified as follows:
 
-  '''Individual:''' @B5 '''Facts:''' hasSalary @C5('''xsd:float''') 
+  Individual: @B5 Facts: hasSalary @C5(xsd:float) 
 
 If the <tt>hasSalary</tt> data property is already declared to be of type
 <tt>xsd:float</tt> then the explicit type qualification is not needed. A
@@ -172,7 +172,7 @@ support defining these types of relationships, a reference may optionally be
 followed by a parenthesis-enclosed list of type names. Using this approach,
 the above drug declaration, for example, can be written:
 
-  '''Class:''' @A5(Drug) 
+  Class: @A5(Drug) 
 
 References to OWL properties and individuals can be qualified in the same way.
 
@@ -210,7 +210,7 @@ three types of encoding are <tt>mm:Location</tt>, <tt>rdf:ID</tt>, and
 Using this clause, a specification of <tt>rdf:ID</tt> encoding for the
 previous drug example can be written:
 
-  '''Class:''' @B4('''rdf:ID''') '''SubClassOf:''' Drug 
+  Class: @B4(rdf:ID) SubClassOf: Drug 
 
 As mentioned, MappingMaster also supports entity creation where cell values
 are ignored. In this case, the keyword <tt>mm:Location</tt> can be used in
@@ -219,7 +219,7 @@ parenthesis following a reference.
 For example, an expression to create an individual for cell D4 while ignoring
 the contents of the cell can be written:
 
-  '''Individual:''' @D4('''mm:Location''') 
+  Individual: @D4(mm:Location) 
 
 By default, OWL entities names are resolved or generated using the namespace
 of the currently active ontology. The language includes <tt>mm:prefix</tt> and
@@ -229,12 +229,12 @@ For example, an expression to indicate that an individual created or resolved
 from the contents of cell A2 (assuming <tt>rdfs:label</tt> resolution) should
 use the namespace identified by the prefix "clinical", can be written:
 
-  '''Individual:''' @A2('''mm:prefix'''="clinical") 
+  Individual: @A2(mm:prefix="clinical") 
 
 Similarly, an expression to indicate that it must use the namespace
 "http://clinical.stanford.edu/Clinical.owl#" can be written:
 
-  '''Individual:''' @A2('''mm:namespace'''="http://clinical.stanford.edu/Clinical.owl#") 
+  Individual: @A2(mm:namespace="http://clinical.stanford.edu/Clinical.owl#") 
 
 Explicit namespace or prefix qualification in reference allows disambiguation
 of duplicate labels in an ontology.
@@ -248,7 +248,7 @@ references in single quotes.
 For example, if the OWL class <tt>Product</tt> has an <tt>rdfs:label</tt>
 annotation value 'A sellable product' it can be referred as follows:
 
-  '''Class:''' @B4 '''SubClassOf:''' 'A sellable product' 
+  Class: @B4 SubClassOf: 'A sellable product' 
 
 A sellable product will be resolved through an annotation value to the class
 <tt>Product</tt> when this expression is processed.
@@ -270,7 +270,7 @@ created from cell A5 is to use <tt>rdfs:label</tt> name encoding and that the
 name is to be the value of the cell preceded by the string "Sale:" can be
 written as follows:
 
-  '''Class:''' @A5('''rdfs:label'''=("Sale:", @A5)) 
+  Class: @A5(rdfs:label=("Sale:", @A5)) 
 
 Value specification references are not restricted to the referenced cell
 itself and may indicate arbitrary cells. More than one encoding can also be
@@ -281,12 +281,12 @@ contents of different cells.
 For example, we can extend the example above to assign the <tt>rdf:ID</tt> of
 generated classes to cell B5 as follows:
 
-  '''Class:''' @A5('''rdf:ID'''=(@B5) '''rdfs:label'''=("Sale:", @A5)) 
+  Class: @A5(rdf:ID=(@B5) rdfs:label=("Sale:", @A5)) 
 
 If the assignment list includes only a single value then the opening and
 closing parenthesis can be omitted:
 
-  '''Class:''' @A5('''rdf:ID'''=@B5 '''rdfs:label'''=("Sale:", @A5)) 
+  Class: @A5(rdf:ID=@B5 rdfs:label=("Sale:", @A5)) 
 
 The language includes several inbuilt text processing methods that be used in
 value specifications. At present, several methods are supported. These include
@@ -304,23 +304,23 @@ String] class.
 For example, the <tt>mm:prepend</tt> method can be used as follows to simplify
 the above example:
 
-  '''Class:''' @A5('''rdfs:label'''='''mm:prepend'''("Sale:")) 
+  Class: @A5(rdfs:label=mm:prepend("Sale:")) 
 
 The expression can be further simplified by omitting the explicit
 <tt>rdfs:label</tt> qualification if it is the default:
 
-  '''Class:''' @A5('''mm:prepend'''("Sale:")) 
+  Class: @A5(mm:prepend("Sale:")) 
 
 An expression to convert the contents of cell A5 to upper case before label
 assignment in the previous example can be written:
 
-  '''Class:''' @A5('''mm:toUpperCase'''(@A5)) 
+  Class: @A5(mm:toUpperCase(@A5)) 
 
 A method can also have an explicit first argument omitted if the argument
 refers to the current location value. The previous expression can thus also be
 written:
 
-  '''Class:''' @A5('''mm:toUpperCase''') 
+  Class: @A5(mm:toUpperCase) 
 
 The language supports a data value encoding clause to allow a value
 specification clause to be used to assign values to data value. This clause
@@ -330,17 +330,17 @@ example, an expression using this clause to create a string data value that is
 composed of the contents of cell A5 preceded by the string "Sale:" can be
 written:
 
-  '''Individual:''' @A5 '''Facts:''' hasItems @B5('''mm:DataValue'''='''mm:prepend'''("Sale:")) 
+  Individual: @A5 Facts: hasItems @B5(mm:DataValue=mm:prepend("Sale:")) 
 
 If the parser can determine that the reference is a data value, explicit
 qualification can be omitted:
 
-  '''Individual:''' @A5 '''Facts:''' hasItems @B5('''mm:prepend'''("Sale:")) 
+  Individual: @A5 Facts: hasItems @B5(mm:prepend("Sale:")) 
 
 For example, to remove all non alphanumeric characters from a cell before
 assignment, the <tt>mm:replaceAll</tt> function can be used as follows:
 
-  '''Individual:''' @A5 '''Facts:''' hasItems @B5('''mm:replaceAll'''("[^a-zA-Z0-9]","")) 
+  Individual: @A5 Facts: hasItems @B5(mm:replaceAll("[^a-zA-Z0-9]","")) 
 
 A similar approach can be used to selectively extract values from referenced
 cells. A regular expression
@@ -352,7 +352,7 @@ contains the string "Pfizer:Zyvox" but only the text following the ':'
 character is to be used in the label encoding, an appropriate capture
 expression could be written as:
 
-  '''Class:''' @A5('''rdfs:label'''=[":(\S+)"] Drug) 
+  Class: @A5(rdfs:label=[":(\S+)"] Drug) 
 
 Note that parentheses around the sub-expressions in a regular expression
 clause specify capture groups and indicate that the matched strings are to be
@@ -366,29 +366,29 @@ separated by a single space, three capturing expressions can be used to
 selectively extract each name portion and separately assign them to different
 properties as follows:
 
-  '''Individual:''' @A2 '''Types:''' Person '''Facts:''' hasForename @A2(["(\S+)"]), hasInitial @A2(["\S+\s(\S+)"]), hasSurname @A2(["\S+\s\S+\s(\S+)"]) 
+  Individual: @A2 Types: Person Facts: hasForename @A2(["(\S+)"]), hasInitial @A2(["\S+\s(\S+)"]), hasSurname @A2(["\S+\s\S+\s(\S+)"]) 
 
 A similar example to separately extract two space-separated integers from a
 cell can be written as:
 
-  '''Individual:''' @A2 '''Types:''' Person '''Facts:''' hasMin @A2(["([-+]\d+)\s+"]), hasMax @A2(["\s+([-+]\d+)"]) 
+  Individual: @A2 Types: Person Facts: hasMin @A2(["([-+]\d+)\s+"]), hasMax @A2(["\s+([-+]\d+)"]) 
 
 A more complex variant to convert commma-specified floating point numbers to
 dot-specified can be written:
 
-  '''Individual:''' @A2 '''Types:''' Person '''Facts:''' hasSalary @A2('''xsd:float''' '''mm:DataValue'''=(["([-+]*\d+),"], ".", [",(\d+)"]))) 
+  Individual: @A2 Types: Person Facts: hasSalary @A2(xsd:float mm:DataValue=(["([-+]*\d+),"], ".", [",(\d+)"]))) 
 
 If the <tt>hasSalary</tt> property is already of type <tt>xsd:float</tt> then
 the explicit qualification is not required here.
 
 Of course, the <tt>mm:replace</tt> method would also work here:
 
-  '''Individual:''' @A2 '''Types:''' Person '''Facts:''' hasSalary @A2('''mm:replace'''(",", ".")) 
+  Individual: @A2 Types: Person Facts: hasSalary @A2(mm:replace(",", ".")) 
 
 Capturing expressions can also be invoked via the <tt>mm:capturing</tt>
 function:
 
-  '''Individual:''' @A2 '''Types:''' Person '''Facts:''' hasForename @A2('''mm:capturing'''("(\S+)") { 
+  Individual: @A2 Types: Person Facts: hasForename @A2(mm:capturing("(\S+)") { 
 
 The syntax of capturing expressions follows that supported by the Java
 [http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html
@@ -402,12 +402,12 @@ For example, assuming default <tt>rdfs:label</tt> encoding, the string "_MM"
 can be appended to a generated label as follows using the <tt>mm:append</tt>
 function:
 
-  '''Individual:''' @A2('''mm:append'''("_MM")) 
+  Individual: @A2(mm:append("_MM")) 
 
 Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
 periods when processing data values:
 
-  '''Individual:''' @A2 '''Facts:''' hasSalary @A3('''xsd:float''' '''mm:replace'''(",", ".")) 
+  Individual: @A2 Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
 
 == Iterating Over a Range of Cells in a Reference ==
 
@@ -426,12 +426,12 @@ Example references using this wildcard notation include:
 For example, an expression that iterates over the grid D4 to G6 to create an
 individual of class <tt>Sale</tt> for each cell can be written:
 
-  '''Individual:''' @** '''Types:''' Sale **
+  Individual: @** Types: Sale **
 
 This expression can be extended to assign property values to these
 individuals:
 
-  '''Individual:''' @** '''Types:''' Sale '''Facts:''' hasAmount @**, hasProduct @B*, hasState @*2 
+  Individual: @** Types: Sale Facts: hasAmount @**, hasProduct @B*, hasState @*2 
 
 == Missing Value Handling ==
 
@@ -442,7 +442,7 @@ parenthesis-enclosed, comma-separated list of value specifications. For
 example, the following expression uses this clause to indicate that the value
 Unknown should be used as the created class label if cell A5 is empty:
 
-  '''Class:''' @A5('''rdfs:label''' '''mm:default'''=(Unknown) Drug) 
+  Class: @A5(rdfs:label mm:default=(Unknown) Drug) 
 
 Additional behaviors are also supported to deal with missing cell values. The
 default behavior is to skip an entire expression if it contains any references
@@ -463,7 +463,7 @@ Consider, for example, the following expression declaring an individual from
 cell A5 of a spreadsheet and associating a property <tt>hasAge</tt> with it
 using the value in cell A6:
 
-  '''Individual:''' @A5 '''Facts:''' hasAge @A6('''mm:ProcessIfEmptyLocation''') 
+  Individual: @A5 Facts: hasAge @A6(mm:ProcessIfEmptyLocation) 
 
 Here, using the default skip behavior action, a missing value in cell A5 will
 cause the expression to be skipped. However, the process directive for the
@@ -492,7 +492,7 @@ example, the following expression uses this keyword to indicate that call A5
 does not contain a value for the name of the declared class then the row
 number must be shifted upwards until a value is found:
 
-  '''Class:''' @A5('''mm:ShiftUp''' Drug) 
+  Class: @A5(mm:ShiftUp Drug) 
 
 If no value is found, normal empty value handling processing is applied.
 Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to
@@ -503,8 +503,8 @@ allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
 
 The DSL does not support the entire Manchester Syntax. The following clauses are not currently supported:
 
-* '''OWLObjectPropertyDeclaration''' 
-* '''OWLDataPropertyDeclaration'''
+* OWLObjectPropertyDeclaration 
+* OWLDataPropertyDeclaration
 
 TODO
 
@@ -516,11 +516,11 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* '''mm:DefaultNameEncoding''' = '''rdf:ID''' -- Encode entity names as rdf:ID by default 
-* '''mm:DefaultEntityType''' = '''owl:Class''' -- If an entity type cannot be inferred, use owl:Class 
-* '''mm:DefaultPropertyType''' = '''owl:ObjectProperty''' -- If we are expecting a property, use an OWL object property 
-* '''mm:DefaultPropertyValueType''' = '''xsd:String''' -- If we are expecting a data property (object or datatype) value, use xsd:String 
-* '''mm:DefaultDataTypePropertyValueType''' = '''xsd:String''' -- If we are expecting a data property value, use xsd:String 
+* mm:DefaultNameEncoding = rdf:ID -- Encode entity names as rdf:ID by default 
+* mm:DefaultEntityType = owl:Class -- If an entity type cannot be inferred, use owl:Class 
+* mm:DefaultPropertyType = owl:ObjectProperty -- If we are expecting a property, use an OWL object property 
+* mm:DefaultPropertyValueType = xsd:String -- If we are expecting a data property (object or datatype) value, use xsd:String 
+* mm:DefaultDataTypePropertyValueType = xsd:String -- If we are expecting a data property value, use xsd:String 
 
 == Summary ==
 

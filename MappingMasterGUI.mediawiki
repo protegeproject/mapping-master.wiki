@@ -15,7 +15,7 @@ particular source ontology in MapingMaster is as follows:
 
 The MappingMaster tab is designed to support this workflow.
 
-##=== MappingMaster Tab ===
+=== MappingMaster Tab ===
 
 The tab is divided horizontally into two areas. The top area provides a
 spreadsheet preview and allows users to visualize the contents of a

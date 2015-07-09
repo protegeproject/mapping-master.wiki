@@ -61,7 +61,7 @@ For example, in the following spreadsheet rows 4 to 6 of column B contain
 product categories; columns D to G of row 2 contain state identifiers, and the
 grid range D4 to G6 contains sales amounts.
 
-https://github.com/protegeproject/mapping-master/blob/master/doc/img/ProductSales.png
+![](https://github.com/protegeproject/mapping-master/blob/master/doc/img/ProductSales.png)
 
 These references can then be used in MappingMaster's DSL to define OWL
 constructs using spreadsheet content.

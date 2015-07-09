@@ -63,7 +63,7 @@ and wishes to enter the following MappingMaster expression:
   Individual: @**(Sale)
    Facts: hasAmount @**,
           hasProduct @B*(Product),
-          hasState @*2(State) </tt>
+          hasState @*2(State)
 
 and would like that expression to iterate over the cells D4:G6 from 'Sheet1',
 they can fill in this dialog as follows:

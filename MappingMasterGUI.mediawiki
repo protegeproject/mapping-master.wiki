@@ -1,14 +1,14 @@
-[MappingMaster https://github.com/protegeproject/mapping-master/wiki] provides a graphical user interface for defining,
+[https://github.com/protegeproject/mapping-master/wiki MappingMaster] provides a graphical user interface for defining,
 managing, and executing mappings defined using the [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL MappingMaster DSL].
 
 Mappings defined using [http://protege.cim3.net/cgi-
-bin/wiki.pl?MappingMasterDSLXX MappingMaster's DSL] are saved in a
+bin/wiki.pl?MappingMasterDSL MappingMaster's DSL] are saved in a
 mapping file.  The process of defining and executing mappings on a
-particular source ontology in MapingMaster is as follows:
+particular source ontology in MappingMaster is as follows:
 
 * Load the source ontology 
 * Open the spreadsheet to be used in the mapping
-* Define the desired mappings using [XXX MappingMasters DSL] or load existing mappings from a previously created mapping file 
+* Define the desired mappings or load existing mappings from a previously created mapping file 
 * Save these mappings
 * Execute the mappings
 * Review the generated OWL axioms and optionally save them into a target ontology.

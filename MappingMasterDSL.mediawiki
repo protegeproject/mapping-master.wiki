@@ -390,14 +390,15 @@ cell can be written as:
 
   Individual: @A2 
   Types: Person 
-  Facts: hasMin @A2(["([-+]\d+)\s+"]), hasMax @A2(["\s+([-+]\d+)"]) 
+  Facts: hasMin @A2(["([-+]\d+)\s+"]), 
+         hasMax @A2(["\s+([-+]\d+)"]) 
 
 A more complex variant to convert commma-specified floating point numbers to
 dot-specified can be written:
 
   Individual: @A2 
   Types: Person 
-  Facts: hasSalary @A2(xsd:float mm:DataValue=(["([-+]*\d+),"], ".", [",(\d+)"]))) 
+  Facts: hasSalary @A2(xsd:float mm:DataValue=(["([-+]*\d+),"],".",[",(\d+)"]))) 
 
 If the <tt>hasSalary</tt> property is already of type <tt>xsd:float</tt> then
 the explicit qualification is not required here.
@@ -413,7 +414,7 @@ function:
 
   Individual: @A2 
   Types: Person 
-  Facts: hasForename @A2(mm:capturing("(\S+)") { 
+  Facts: hasForename @A2(mm:capturing("(\S+)")
 
 The syntax of capturing expressions follows that supported by the Java
 [http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html
@@ -535,10 +536,12 @@ allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
 
 The DSL does not support the entire Manchester Syntax. The following clauses are not currently supported:
 
-* OWLObjectPropertyDeclaration 
-* OWLDataPropertyDeclaration
-
-TODO
+* OWL object property declarations 
+* OWL data property declarations
+* OWL annotation property declarations
+* OWL datatype declarations
+* OWL equivalent and disjoint classes and property declarations
+* OWL same individual and different individuals declarations
 
 == Configuration Options ==
 
@@ -548,11 +551,11 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* '''mm:DefaultNameEncoding = rdf:ID''' -- Encode entity names as rdf:ID by default 
-* '''mm:DefaultEntityType = owl:Class''' -- If an entity type cannot be inferred, use owl:Class 
-* '''mm:DefaultPropertyType = owl:ObjectProperty''' -- If we are expecting a property, use an OWL object property 
-* '''mm:DefaultPropertyValueType = xsd:String''' -- If we are expecting a data property (object or datatype) value, use xsd:String 
-* '''mm:DefaultDataTypePropertyValueType = xsd:String''' -- If we are expecting a data property value, use xsd:String 
+* '''mm:DefaultNameEncoding=rdf:ID''' Encode entity names as rdf:ID by default 
+* '''mm:DefaultEntityType=owl:Class''' If an entity type cannot be inferred, use owl:Class 
+* '''mm:DefaultPropertyType=owl:ObjectProperty''' If we are expecting a property, use an OWL object property 
+* '''mm:DefaultPropertyValueType=xsd:String''' If we are expecting a data property (object or datatype) value, use xsd:String 
+* '''mm:DefaultDataTypePropertyValueType=xsd:String''' If we are expecting a data property value, use xsd:String 
 
 == Summary ==
 

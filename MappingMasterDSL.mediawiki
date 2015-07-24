@@ -417,8 +417,7 @@ function:
   Facts: hasForename @A2(mm:capturing("(\S+)")
 
 The syntax of capturing expressions follows that supported by the Java
-[http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html
-Pattern] class.
+[http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html Pattern] class.
 
 Value processing functions can also used outside of value specification
 clauses - but only if these clause are not used in a reference, and only a

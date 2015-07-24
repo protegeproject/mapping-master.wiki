@@ -539,8 +539,10 @@ The DSL does not support the entire Manchester Syntax. The following clauses are
 * OWL data property declarations
 * OWL annotation property declarations
 * OWL datatype declarations
-* OWL equivalent and disjoint classes and property declarations
-* OWL same individual and different individuals declarations
+* OWL disjoint classes
+* OWL equivalent and disjoint properties
+* OWL negative property assertions
+* OWL has key
 
 == Configuration Options ==
 

@@ -16,7 +16,7 @@ The MappingMaster DSL extends the Manchester Syntax to support references to
 spreadsheet content in these declarations. MappingMaster introduces a new
 ''reference'' clause for referring to spreadsheet content. In this DSL, any
 clause in a Manchester Syntax expression that indicates an OWL named class,
-OWL property, OWL individual, data type, or a data value can be substituted
+OWL property, OWL individual, data type, or a literal can be substituted
 with this reference clause. Any declarations containing such references are
 preprocessed and the relevant spreadsheet content specified by these
 references is imported. As each declaration is processed, the appropriate
@@ -26,7 +26,7 @@ used in four main ways:
 * It can be used to directly name OWL entities that are created on demand. 
 * It can be used to annotate OWL entities that are created on demand. 
 * The content may reference existing OWL entities, either directly as a URI or through an annotation property. 
-* Finally, the content may be used as a data value. 
+* Finally, the content may be used as a literal. 
 
 Using one of these approaches, each reference within an expression is thus
 resolved during preprocessing to a named OWL entity, a data type, or a data
@@ -168,7 +168,7 @@ from cell C5 that is of type float can be specified as follows:
 
 If the <tt>hasSalary</tt> data property is already declared to be of type
 <tt>xsd:float</tt> then the explicit type qualification is not needed. A
-global default type can also be specified for data values in the case where
+global default type can also be specified for literals in the case where
 the type of the associated data property is either unknown or unspecified or
 if no explicit type is provided in the reference.
 
@@ -332,18 +332,18 @@ written:
 
   Class: @A5(mm:toUpperCase) 
 
-The language supports a data value encoding clause to allow a value
-specification clause to be used to assign values to data value. This clause
+The language supports a literal encoding clause to allow a value
+specification clause to be used to assign values to literal. This clause
 has a similar form to the <tt>rdf:ID</tt> and <tt>rdfs:label</tt> name
-resolution clauses and is introduced by the keyword <tt>mm:DataValue</tt>. For
-example, an expression using this clause to create a string data value that is
+resolution clauses and is introduced by the keyword <tt>mm:Literal</tt>. For
+example, an expression using this clause to create a string literal that is
 composed of the contents of cell A5 preceded by the string "Sale:" can be
 written:
 
   Individual: @A5 
-  Facts: hasItems @B5(mm:DataValue=mm:prepend("Sale:")) 
+  Facts: hasItems @B5(mm:Literal=mm:prepend("Sale:")) 
 
-If the parser can determine that the reference is a data value, explicit
+If the parser can determine that the reference is a literal, explicit
 qualification can be omitted:
 
   Individual: @A5 
@@ -373,7 +373,7 @@ extracted. In some cases, more than one group may be matched for a cell value,
 in which case the matched strings are extracted in the order that they are
 matched and are appended to each other.
 
-Capturing groups can also be used to generate data values. For example, if
+Capturing groups can also be used to generate literals. For example, if
 cell A2 in a spreadsheet has a person's forename, middle initial, and surname
 separated by a single space, three capturing expressions can be used to
 selectively extract each name portion and separately assign them to different
@@ -398,7 +398,7 @@ dot-specified can be written:
 
   Individual: @A2 
   Types: Person 
-  Facts: hasSalary @A2(xsd:float mm:DataValue=(["([-+]*\d+),"],".",[",(\d+)"]))) 
+  Facts: hasSalary @A2(xsd:float mm:Literal=(["([-+]*\d+),"],".",[",(\d+)"]))) 
 
 If the <tt>hasSalary</tt> property is already of type <tt>xsd:float</tt> then
 the explicit qualification is not required here.
@@ -430,7 +430,7 @@ function:
   Individual: @A2(mm:append("_MM")) 
 
 Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
-periods when processing data values:
+periods when processing literals:
 
   Individual: @A2 
   Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
@@ -505,15 +505,15 @@ A6 is empty, the resulting expression will still declare an individual.
 
 Using a similar approach, more fine grained empty value handling is also
 supported to specify different empty value handling behaviors for
-<tt>mm:DataValue</tt>, <tt>rdf:ID</tt> and <tt>rdfs:label</tt> values. Here,
+<tt>mm:Literal</tt>, <tt>rdf:ID</tt> and <tt>rdfs:label</tt> values. Here,
 the label directives are <tt>mm:ErrorIfEmptyLabel</tt>,
 <tt>mm:SkipIfEmptyLabel</tt>, <tt>mm:WarningIfEmptyLabel</tt>, and
 <tt>mm:ProcessIfEmptyLabel</tt>, with equivalent keywords for RDF identifier
-and data value handling. These are <tt>mm:ErrorIfEmptyID</tt>,
+and literal handling. These are <tt>mm:ErrorIfEmptyID</tt>,
 <tt>mm:SkipIfEmptyID</tt>, <tt>mm:WarningIfEmptyID</tt>,
-<tt>mm:ProcessIfEmptyID</tt> and <tt>mm:ErrorIfEmptyDataValue</tt>,
-<tt>mm:SkipIfEmptyDataValue</tt>, <tt>mm:WarningIfEmptyDataValue</tt>,
-<tt>mm:ProcessIfEmptyDataValue</tt>.
+<tt>mm:ProcessIfEmptyID</tt> and <tt>mm:ErrorIfEmptyLiteral</tt>,
+<tt>mm:SkipIfEmptyLiteral</tt>, <tt>mm:WarningIfEmptyLiteral</tt>,
+<tt>mm:ProcessIfEmptyLiteral</tt>.
 
 One additional option is provided to deal with empty cell values. This option
 is targeted to the common case in many spreadsheets where a particular cell is

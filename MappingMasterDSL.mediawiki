@@ -365,7 +365,7 @@ contains the string "Pfizer:Zyvox" but only the text following the ':'
 character is to be used in the label encoding, an appropriate capture
 expression could be written as:
 
-  Class: @A5(rdfs:label=[":(\S+)"] Drug) 
+  Class: @A5(rdfs:label=[":(\S+)"]) 
 
 Note that parentheses around the sub-expressions in a regular expression
 clause specify capture groups and indicate that the matched strings are to be
@@ -471,9 +471,9 @@ references. A default value clause is provided to assign these values. This
 clause is indicated by the keyword mm:default and is followed by a
 parenthesis-enclosed, comma-separated list of value specifications. For
 example, the following expression uses this clause to indicate that the value
-Unknown should be used as the created class label if cell A5 is empty:
+"Unknown" should be used as the created class label if cell A5 is empty:
 
-  Class: @A5(rdfs:label mm:default=(Unknown) Drug) 
+  Class: @A5(rdfs:label mm:default=("Unknown")) 
 
 Additional behaviors are also supported to deal with missing cell values. The
 default behavior is to skip an entire expression if it contains any references

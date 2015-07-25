@@ -524,7 +524,7 @@ example, the following expression uses this keyword to indicate that call A5
 does not contain a value for the name of the declared class then the row
 number must be shifted upwards until a value is found:
 
-  Class: @A5(mm:ShiftUp Drug) 
+  Class: @A5(mm:ShiftUp) 
 
 If no value is found, normal empty value handling processing is applied.
 Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to

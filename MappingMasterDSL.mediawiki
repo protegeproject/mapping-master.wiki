@@ -468,12 +468,11 @@ individuals:
 
 To deal with missing cell values, default values can also be specified in
 references. A default value clause is provided to assign these values. This
-clause is indicated by the keyword mm:default and is followed by a
-parenthesis-enclosed, comma-separated list of value specifications. For
+clause is indicated by the keywords <tt>mm:DefaultLocationValue</tt>, <tt>mm:DefaultLiteral</tt>, <tt>mm:DefaultLabel</tt>, and <tt>mm:DefaultID</tt> followed by an assignment to a string. For
 example, the following expression uses this clause to indicate that the value
 "Unknown" should be used as the created class label if cell A5 is empty:
 
-  Class: @A5(rdfs:label mm:default=("Unknown")) 
+  Class: @A5(rdfs:label mm:DefaultLabel="Unknown") 
 
 Additional behaviors are also supported to deal with missing cell values. The
 default behavior is to skip an entire expression if it contains any references

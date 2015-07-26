@@ -1,6 +1,6 @@
 MappingMaster uses a domain specific language (DSL) to define mappings from
 spreadsheet content to OWL ontologies. This language is based on the
-[http://www.co-ode.org/resources/reference/manchester_syntax/ Manchester OWL
+[http://www.w3.org/TR/owl2-manchester-syntax/ Manchester OWL
 Syntax], which is itself a DSL for describing OWL ontologies. The Manchester
 Syntax supports the declarative specification of OWL axioms. Some example
 Manchester Syntax expressions can be found [http://www.w3.org/TR/owl2-manchester-syntax/#Quick_Reference here].

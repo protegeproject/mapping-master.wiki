@@ -247,6 +247,11 @@ Similarly, an expression to indicate that it must use the namespace
 Explicit namespace or prefix qualification in reference allows disambiguation
 of duplicate labels in an ontology.
 
+Document the following:
+
+<tt>mm:Location, mm:ResolveIfOWLEntityExists, mm:SkipIfOWLEntityExists, mm:WarningIfOWLEntityExists,
+mm:ErrorIfOWLEntityExists, mm:CreateIfOWLEntityDoesNotExist, mm:SkipIfOWLEntityDoesNotExist, mm:WarningIfOWLEntityDoesNotExist, mm:ErrorIfOWLEntityDoesNotExist</tt>
+
 == Referring to OWL Entities in Expressions Using Annotation Values ==
 
 To support direct references to annotation values in expressions,

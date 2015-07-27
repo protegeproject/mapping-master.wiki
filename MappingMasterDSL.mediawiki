@@ -566,15 +566,13 @@ current defaults.
 
 == Summary ==
 
-The MappingMaster DSL effectively allows OWL entities to be created from or
-reference by arbitrary spreadsheet content. More importantly, the use of the
-Manchester syntax allows these entities to be related to each other in complex
-ways. Since the Manchester syntax supports the full OWL specification, very
-complex interrelationships can be specified.
+The MappingMaster DSL allows OWL axioms and entities to be created from spreadsheet content. 
+The use of the Manchester syntax allows these OWL entities to be related to each other in complex
+ways. 
 
 Declaratively specifying mappings in this way has several
 advantages. The writing of these mappings does not require any
 programming or scripting expertise. These mappings can be shared
-easily using the [https://github.com/protegeproject/mapping-master/wiki/MappingMasterGUI MappingMaster GUI], which saves the mappings. The
+easily using the [https://github.com/protegeproject/mapping-master/wiki/MappingMasterGUI MappingMaster GUI], which can save and load theese mappings. The
 mappings can also easily be executed repeatedly on different
 spreadsheets with the same structure.

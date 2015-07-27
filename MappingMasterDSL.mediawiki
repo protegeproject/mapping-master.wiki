@@ -249,8 +249,10 @@ of duplicate labels in an ontology.
 
 Document the following:
 
-<tt>mm:Location, mm:ResolveIfOWLEntityExists, mm:SkipIfOWLEntityExists, mm:WarningIfOWLEntityExists,
-mm:ErrorIfOWLEntityExists, mm:CreateIfOWLEntityDoesNotExist, mm:SkipIfOWLEntityDoesNotExist, mm:WarningIfOWLEntityDoesNotExist, mm:ErrorIfOWLEntityDoesNotExist</tt>
+<tt>mm:ResolveIfOWLEntityExists</tt>, <tt>mm:SkipIfOWLEntityExists</tt>, <tt>mm:WarningIfOWLEntityExists</tt>,
+<tt>mm:ErrorIfOWLEntityExists</tt>
+
+<tt>mm:CreateIfOWLEntityDoesNotExist</tt>, <tt>mm:SkipIfOWLEntityDoesNotExist</tt>, <tt>mm:WarningIfOWLEntityDoesNotExist</tt>, <tt>mm:ErrorIfOWLEntityDoesNotExist</tt>
 
 == Referring to OWL Entities in Expressions Using Annotation Values ==
 

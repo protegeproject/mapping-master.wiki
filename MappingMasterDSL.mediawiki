@@ -537,6 +537,7 @@ The DSL does not support the entire Manchester Syntax. The following clauses are
 * OWL data property declarations
 * OWL annotation property declarations
 * OWL datatype declarations
+* OWL literal type qualification
 * OWL disjoint classes
 * OWL equivalent and disjoint properties
 * OWL negative property assertions
@@ -553,8 +554,8 @@ current defaults.
 * '''mm:DefaultNameEncoding=rdf:ID''' Encode entity names as rdf:ID by default 
 * '''mm:DefaultEntityType=owl:Class''' If an entity type cannot be inferred, use owl:Class 
 * '''mm:DefaultPropertyType=owl:ObjectProperty''' If we are expecting a property, use an OWL object property 
-* '''mm:DefaultPropertyValueType=xsd:String''' If we are expecting a data property (object or datatype) value, use xsd:String 
-* '''mm:DefaultDataTypePropertyValueType=xsd:String''' If we are expecting a data property value, use xsd:String 
+* '''mm:DefaultPropertyValueType=xsd:String''' If we are expecting a (datatype or object) property value, use xsd:String 
+* '''mm:DefaultDataPropertyValueType=xsd:String''' If we are expecting a data property value, use xsd:String 
 
 == Summary ==
 
@@ -567,6 +568,6 @@ complex interrelationships can be specified.
 Declaratively specifying mappings in this way has several
 advantages. The writing of these mappings does not require any
 programming or scripting expertise. These mappings can be shared
-easily using the [XXX MappingMaster GUI], which saves the mappings. The
+easily using the [https://github.com/protegeproject/mapping-master/wiki/MappingMasterGUI MappingMaster GUI], which saves the mappings. The
 mappings can also easily be executed repeatedly on different
 spreadsheets with the same structure.

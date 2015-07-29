@@ -396,24 +396,11 @@ cell can be written as:
 
   Individual: @A2 
   Types: Person 
-  Facts: hasMin @A2(["([-+]\d+)\s+"]), 
-         hasMax @A2(["\s+([-+]\d+)"]) 
+  Facts: hasMin @A2(xsd:int ["(\d+)\s+"]), 
+         hasMax @A2(xsd:int ["\s+(\d+)"]) 
 
-A more complex variant to convert commma-specified floating point numbers to
-dot-specified can be written:
-
-  Individual: @A2 
-  Types: Person 
-  Facts: hasSalary @A2(xsd:float mm:Literal=(["([-+]*\d+),"],".",[",(\d+)"]))) 
-
-If the <tt>hasSalary</tt> property is already of type <tt>xsd:float</tt> then
+If the <tt>hasMan</tt> and <tt>hasMax</tt> properties are of type <tt>xsd:int</tt> then
 the explicit qualification is not required here.
-
-Of course, the <tt>mm:replace</tt> method would also work here:
-
-  Individual: @A2 
-  Types: Person 
-  Facts: hasSalary @A2(mm:replace(",", ".")) 
 
 Capturing expressions can also be invoked via the <tt>mm:capturing</tt>
 function:

@@ -1,3 +1,5 @@
+''Note that this graphical interface provides a very restricted feature set. The [http://protege.stanford.edu/ Protégé]-based [https://github.com/protegeproject/cellfie-plugin Cellfie Plugin] provides a much richer interface for managing Mapping Master expressions.''
+
 [https://github.com/protegeproject/mapping-master/wiki MappingMaster] provides a graphical user interface for defining,
 managing, and executing mappings defined using the [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL MappingMaster DSL].
 

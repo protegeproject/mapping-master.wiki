@@ -3,6 +3,8 @@ MappingMaster is an open source library that can be used to transform the conten
 * '''Domain Specific Language''' Mappings in MappingMaster are specified using a domain specific language (DSL). This DSL is documented [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL here]. 
 * '''MappingMaster Tab''' A graphical user interface for defining, managing, and executing mappings defined using this DSL is also provided. It is documented [https://github.com/protegeproject/mapping-master/wiki/MappingMasterGUI here]. 
 
+The [https://github.com/protegeproject/cellfie-plugin Cellfie Plugin] also provides a [http://protege.stanford.edu/ Protégé]-based tool for managing Mapping Master expressions.
+
 === Publications ===
 
 * M.J. O'Connor, C. Halaschek-Wiener, M. A. Musen [https://www.researchgate.net/publication/221466911_Mapping_Master_A_Flexible_Approach_for_Mapping_Spreadsheets_to_OWL Mapping Master: A Flexible Approach for Mapping Spreadsheets to OWL] 9th International Semantic Web Conference ([http://iswc2010.semanticweb.org/ ISWC]), Shanghai, China, 2010. 

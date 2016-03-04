@@ -523,6 +523,24 @@ Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to
 allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
 (<tt>mm:ShiftRight</tt>).
 
+== Supported Literal Datatype ==
+
+The language specification supports several primary datatypes as follows:
+
+* xsd:string
+* xsd:boolean
+* xsd:double
+* xsd:float
+* xsd:long
+* xsd:int
+* xsd:short
+* xsd:byte
+* xsd:decimal
+* xsd:dateTime
+* xsd:date
+* xsd:time
+* rdfs:PlainLiteral
+
 == Manchester Syntax Coverage ==
 
 The DSL does not support the entire Manchester Syntax. The following clauses are not currently supported:

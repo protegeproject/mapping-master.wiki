@@ -539,7 +539,7 @@ The language specification supports several primary datatypes as follows:
 * xsd:dateTime
 * xsd:date
 * xsd:time
-* rdfs:PlainLiteral
+* rdf:PlainLiteral
 
 == Manchester Syntax Coverage ==
 

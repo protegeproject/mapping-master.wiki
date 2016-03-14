@@ -532,7 +532,7 @@ The language specification supports several primary datatypes as follows:
 * xsd:double
 * xsd:float
 * xsd:long
-* xsd:int
+* xsd:integer
 * xsd:short
 * xsd:byte
 * xsd:decimal

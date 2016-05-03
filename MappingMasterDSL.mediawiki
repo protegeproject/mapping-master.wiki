@@ -150,7 +150,7 @@ entity type specification to explicitly declare the type of referenced entity.
 This specification can indicate that the entity is a named OWL class, an OWL
 object or data property, or an OWL individual or a data type. The
 MappingMaster keywords to specify the types are the standard Manchester Syntax
-keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, and
+keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, <tt>AnnotationProperty</tt> and
 <tt>Individual</tt>, plus any XSD type name (e.g., <tt>xsd:int</tt>).
 
 Using this specification, the above drug declaration, for example, can be

@@ -543,7 +543,7 @@ The language specification supports several primary datatypes as follows:
 
 == Manchester Syntax Coverage ==
 
-The DSL does not support the entire Manchester Syntax. The following clauses are not currently supported:
+The DSL does not support the entire Manchester Syntax. The following clauses are '''not currently supported''':
 
 * OWL object property declarations 
 * OWL data property declarations

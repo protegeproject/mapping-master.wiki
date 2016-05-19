@@ -285,7 +285,7 @@ contents of different cells.
 For example, we can extend the example above to assign the <tt>rdf:ID</tt> of
 generated classes to cell B5 as follows:
 
-  Class: @A5(rdf:ID=(@B5) rdfs:label=("Sale:", @A5)) 
+  Class: @A5(rdf:ID=@B5 rdfs:label=("Sale:", @A5)) 
 
 If the assignment list includes only a single value then the opening and
 closing parenthesis can be omitted:

@@ -169,39 +169,29 @@ global default type can also be specified for literals in the case where
 the type of the associated data property is either unknown or unspecified or
 if no explicit type is provided in the reference.
 
-In many cases, specifying the super class, super property, or individual class
-membership of an entity is also desired. While these types of relationships
-can be defined using standard Manchester Syntax expressions, this approach
-will often entail the use of multiple mapping expressions. To concisely
-support defining these types of relationships, a reference may optionally be
-followed by a parenthesis-enclosed list of type names. Using this approach,
-the above drug declaration, for example, can be written:
-
-  Class: @A5(Drug) 
-
 References to OWL properties and individuals can be qualified in the same way.
 
-== Name Resolution for OWL Entities ==
+== Reference Resolution ==
 
-A variety of name resolution strategies are supported when creating or
-referencing OWL entities from cells. The three primary strategies are to:
+References may specify OWL entities (i.e., classes, properties, individuals, or datatypes) or literals. When a reference specified an OWL entity the reference value may resolve to an existing OWL entity or may be used to name an OWL entity that is created on demand. A variety of name resolution strategies are supported when creating or
+referencing OWL entities. The three primary strategies are to:
 
-* Using <tt>rdf:ID</tt>s to create or resolve entities. 
-* Use <tt>rdfs:label</tt>s to create or resolve entities 
-* Create entities based on the location of a cell ignoring its value. 
+* Using <tt>rdf:ID</tt>s to create or resolve OWL entities. 
+* Use <tt>rdfs:label</tt> annotations to create or resolve OWL entities 
+* Create OWL entities based on the location of a cell ignoring the resolved reference value. 
 
-With <tt>rdf:ID</tt> encoding, and OWL entity generated from a cell reference
-is assigned its <tt>rdf:ID</tt> directly from the cell contents. Obviously,
+With <tt>rdf:ID</tt> encoding, and OWL entity generated from a reference
+is assigned its <tt>rdf:ID</tt> directly from the resolved reference value. Obviously,
 this content must represent a valid identifier (spaces are not, allowed in
 <tt>rdf:ID</tt>s for example).
 
-Using <tt>rdfs:label</tt> encoding, an OWL entity generated from a cell
-reference is given an automatically generated (and non meaningful) URI and its
-<tt>rdfs:label</tt> annotation value is set to the content of the cell.
+Using <tt>rdfs:label</tt> encoding, an OWL entity resolved from a 
+reference is given an automatically generated URI and its
+<tt>rdfs:label</tt> annotation value is set to the resolved reference value.
 
-With location encoding, an OWL entity generated from a cell reference also
-given an automatically generated (and non meaningful) URI but in this case the
-cell contents are unused.
+With location encoding, an OWL entity generated from a reference also
+given an automatically generated URI but in this case the
+resolved reference value are unused.
 
 The default naming encoding uses the <tt>rdfs:label</tt> annotation property.
 The default may also be changed globally.

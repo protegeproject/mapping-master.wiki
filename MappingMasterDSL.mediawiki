@@ -28,9 +28,7 @@ used in four main ways:
 * Finally, the content may be used as a literal. 
 
 Using one of these approaches, each reference within an expression is thus
-resolved during preprocessing to a named OWL entity, a data type, or a data
-value. The resulting expression can then be executed by a standard Manchester
-Syntax processor.
+resolved during preprocessing to a named OWL entity, a data type, or a literal. The resulting expression can then be executed by a standard Manchester Syntax processor.
 
 == Basic References Use In Expressions ==
 
@@ -51,8 +49,8 @@ as follows:
 
   @$A$5 
 
-Sheets can also be specified by enclosing them in single quotes and using the
-"!" character separator:
+Sheets can also be specified by enclosing their name in single quotes and using the
+"!" character separator between the sheet name and the cell specification:
 
   @'A sheet'!A3 
 

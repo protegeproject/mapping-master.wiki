@@ -275,6 +275,8 @@ references, quoted values, regular expressions containing capturing groups
 (see [http://protege.cim3.net/cgi-bin/wiki.pl?MappingMasterDSL#nidBPS below]),
 or inbuilt text processing functions.
 
+=== Basic Cell Content Processing ===
+
 For example, an expression that extends a reference to specify that the entity
 created from cell A5 is to use <tt>rdfs:label</tt> name encoding and that the
 name is to be the value of the cell preceded by the string "Sale:" can be

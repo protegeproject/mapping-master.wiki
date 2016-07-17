@@ -335,11 +335,11 @@ periods when processing literals:
   Individual: @A2 
   Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
 
-=== printf and decimalFormat ===
+=== decimalFormat and printf ===
 
-<tt>printf</tt> and <tt>decimalFormat</tt> follow the standard Java specifications for String.format and DecimalFormat (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html).
+<tt>decimalFormat</tt> and <tt>printf</tt> follow the standard Java specifications for the <tt>DecimalFormat</tt> class (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html) and  the<tt>String.format</tt> method.
 
-You can now say something like:
+<tt>mm:decimalFormat</tt> can use used as follows:
 
   Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00", @A1))
 
@@ -347,7 +347,7 @@ When A1="23000.2" this will render:
 
    Individual: Fred Facts: hasSalary "23,000.20"
 
-And
+Here is an example of <tt>mm:printf</tt>:
 
    Class: @A1(mm:printf("A_%s", @A1))
 
@@ -356,6 +356,28 @@ When A1="Car" this will render:
    Class: A_Car
 
 Any parameter can be replaced with a reference clause. These functions will work with explicit <tt>rdf:ID</tt> and <tt>rdfs:label</tt> assignment too.
+
+Note that if only one parameter is supplied the second is assumed to be the enclosing reference location.
+
+So
+
+   Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00"))
+
+is equivalent to:
+
+   Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00", @A1))
+
+And
+
+   Class: @A1(mm:printf("A_%s"))
+
+is equivalent to:
+
+   Class: @A1(mm:printf("A_%s", @A1))
+
+Which is also equivalent to:
+
+   Class: @A1(rdf:ID=mm:printf("A_%s", @A1))
 
 === Replacing Characters ===
 

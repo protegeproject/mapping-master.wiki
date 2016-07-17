@@ -239,15 +239,6 @@ Similarly, an expression to indicate that it must use the namespace
 Explicit namespace or prefix qualification in reference allows disambiguation
 of duplicate labels in an ontology.
 
-=== Reference Resolution Configuration ===
-
-Document the following:
-
-<tt>mm:ResolveIfOWLEntityExists</tt>, <tt>mm:SkipIfOWLEntityExists</tt>, <tt>mm:WarningIfOWLEntityExists</tt>,
-<tt>mm:ErrorIfOWLEntityExists</tt>
-
-<tt>mm:CreateIfOWLEntityDoesNotExist</tt>, <tt>mm:SkipIfOWLEntityDoesNotExist</tt>, <tt>mm:WarningIfOWLEntityDoesNotExist</tt>, <tt>mm:ErrorIfOWLEntityDoesNotExist</tt>
-
 === Reference Resolution Using Annotation Values ===
 
 To support direct references to annotation values in expressions,
@@ -263,11 +254,26 @@ annotation value 'A sellable product' it can be referred as follows:
 A sellable product will be resolved through an annotation value to the class
 <tt>Product</tt> when this expression is processed.
 
+=== More Advanced Reference Resolution ===
+
+Document the following options:
+
+   <tt>mm:ResolveIfOWLEntityExists</tt>
+   <tt>mm:SkipIfOWLEntityExists</tt>
+   <tt>mm:WarningIfOWLEntityExists</tt>
+   <tt>mm:ErrorIfOWLEntityExists</tt>
+   <tt>mm:CreateIfOWLEntityDoesNotExist</tt>
+   <tt>mm:SkipIfOWLEntityDoesNotExist</tt>
+   <tt>mm:WarningIfOWLEntityDoesNotExist</tt>
+   <tt>mm:ErrorIfOWLEntityDoesNotExist</tt>
+
 == Processing Cell Content ==
 
-The default behavior is to directly use the contents of the referenced cell
-when encoding a name. However, this default can be overridden using an
-optional ''value specification clause''. This clause is indicated by the '='
+The default behavior is to directly use the contents of the referenced cell. 
+However, this default can be overridden using an
+optional ''value specification clause''. 
+
+This clause is usually indicated by the '='
 character immediately after the encoding specification keyword and is followed
 by a parenthesis-enclosed, comma-separated list of ''value specifications'',
 which are appended to each other. These value specifications can be cell

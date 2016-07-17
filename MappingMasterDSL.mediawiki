@@ -293,30 +293,15 @@ closing parenthesis can be omitted:
   Class: @A5(rdf:ID=@B5 rdfs:label=("Sale:", @A5)) 
 
 The language includes several inbuilt text processing methods that be used in
-value specifications. At present, several methods are supported. These include
-<tt>mm:prepend</tt>, <tt>mm:append</tt>, <tt>mm:toLowerCase</tt>,
-<tt>mm:toUpperCase</tt>, <tt>mm:trim</tt>, <tt>mm:reverse</tt>,
-<tt>mm:replace</tt>, <tt>mm:replaceAll</tt>, and <tt>mm:replaceFirst</tt>.
+value specifications. At present, several methods are supported. These include 
+<tt>mm:replace</tt>, <tt>mm:replaceAll</tt>, <tt>mm:replaceFirst</tt>, <tt>mm:prepend</tt>, 
+<tt>mm:append</tt>, <tt>mm:toLowerCase</tt>,
+<tt>mm:toUpperCase</tt>, <tt>mm:trim</tt>, <tt>mm:reverse</tt>, and <tt>mm:printf</tt>, <tt>mm:decinmalFormat</tt>.
 These methods take zero or more arguments and return a value. Supplied
 arguments may be quoted string or a references.
 
-The <tt>mm:replace</tt> and <tt>mm:replaceAll</tt> functions follow from the
-associated methods in the standard Java
-[http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html
-String] class.
-
-For example, the <tt>mm:prepend</tt> method can be used as follows to simplify
-the above example:
-
-  Class: @A5(rdfs:label=mm:prepend("Sale:")) 
-
-The expression can be further simplified by omitting the explicit
-<tt>rdfs:label</tt> qualification if it is the default:
-
-  Class: @A5(mm:prepend("Sale:")) 
-
 An expression to convert the contents of cell A5 to upper case before label
-assignment in the previous example can be written:
+assignment can be written:
 
   Class: @A5(mm:toUpperCase(@A5)) 
 
@@ -326,28 +311,70 @@ written:
 
   Class: @A5(mm:toUpperCase) 
 
-The language supports a literal encoding clause to allow a value
-specification clause to be used to assign values to literal. This clause
-has a similar form to the <tt>rdf:ID</tt> and <tt>rdfs:label</tt> name
-resolution clauses and is introduced by the keyword <tt>mm:Literal</tt>. For
-example, an expression using this clause to create a string literal that is
-composed of the contents of cell A5 preceded by the string "Sale:" can be
-written:
+Value processing functions can also used outside of value specification
+clauses - but only if these clause are not used in a reference, and only a
+single function can be used.
 
-  Individual: @A5 
-  Facts: hasItems @B5(mm:Literal=mm:prepend("Sale:")) 
+For example, assuming default <tt>rdfs:label</tt> encoding, the string "_MM"
+can be appended to a generated label as follows using the <tt>mm:append</tt>
+function:
 
-If the parser can determine that the reference is a literal, explicit
-qualification can be omitted:
+  Individual: @A2(mm:append("_MM")) 
 
-  Individual: @A5 
-  Facts: hasItems @B5(mm:prepend("Sale:")) 
+Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
+periods when processing literals:
+
+  Individual: @A2 
+  Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
+
+=== printf and decimalFormat ===
+
+<tt>printf</tt> and <tt>decimalFormat</tt> follow the standard Java specifications for String.format and DecimalFormat (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html).
+
+You can now say something like:
+
+  Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00", @A1))
+
+When A1="23000.2" this will render:
+
+   Individual: Fred Facts: hasSalary "23,000.20"
+
+And
+
+   Class: @A1(mm:printf("A_%s", @A1))
+
+When A1="Car" this will render:
+
+   Class: A_Car
+
+Any parameter can be replaced with a reference clause. These functions will work with explicit <tt>rdf:ID</tt> and <tt>rdfs:label</tt> assignment too.
+
+=== Replacing Characters ===
+
+The <tt>mm:replace</tt> and <tt>mm:replaceAll</tt> functions follow from the
+associated methods in the standard Java
+[http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html
+String] class.
 
 For example, to remove all non alphanumeric characters from a cell before
 assignment, the <tt>mm:replaceAll</tt> function can be used as follows:
 
   Individual: @A5 
   Facts: hasItems @B5(mm:replaceAll("[^a-zA-Z0-9]","")) 
+
+== Prepending ===
+
+The <tt>mm:prepend</tt> method can be used as follows to simplify
+the above example:
+
+  Class: @A5(rdfs:label=mm:prepend("Sale:")) 
+
+The expression can be further simplified by omitting the explicit
+<tt>rdfs:label</tt> qualification if it is the default:
+
+  Class: @A5(mm:prepend("Sale:")) 
+
+=== Extracting Values Using Regular Expressions ===
 
 A similar approach can be used to selectively extract values from referenced
 cells. A regular expression
@@ -400,21 +427,24 @@ function:
 The syntax of capturing expressions follows that supported by the Java
 [http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html Pattern] class.
 
-Value processing functions can also used outside of value specification
-clauses - but only if these clause are not used in a reference, and only a
-single function can be used.
+=== Literal Encoding ===
 
-For example, assuming default <tt>rdfs:label</tt> encoding, the string "_MM"
-can be appended to a generated label as follows using the <tt>mm:append</tt>
-function:
+The language supports a literal encoding clause to allow a value
+specification clause to be used to assign values to literal. This clause
+has a similar form to the <tt>rdf:ID</tt> and <tt>rdfs:label</tt> name
+resolution clauses and is introduced by the keyword <tt>mm:Literal</tt>. For
+example, an expression using this clause to create a string literal that is
+composed of the contents of cell A5 preceded by the string "Sale:" can be
+written:
 
-  Individual: @A2(mm:append("_MM")) 
+  Individual: @A5 
+  Facts: hasItems @B5(mm:Literal=mm:prepend("Sale:")) 
 
-Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
-periods when processing literals:
+If the parser can determine that the reference is a literal, explicit
+qualification can be omitted:
 
-  Individual: @A2 
-  Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
+  Individual: @A5 
+  Facts: hasItems @B5(mm:prepend("Sale:")) 
 
 == Iterating Over a Range of Cells in a Reference ==
 

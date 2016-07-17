@@ -362,7 +362,7 @@ assignment, the <tt>mm:replaceAll</tt> function can be used as follows:
   Individual: @A5 
   Facts: hasItems @B5(mm:replaceAll("[^a-zA-Z0-9]","")) 
 
-== Prepending ===
+=== Prepending ===
 
 The <tt>mm:prepend</tt> method can be used as follows to simplify
 the above example:

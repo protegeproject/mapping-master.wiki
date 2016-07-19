@@ -461,7 +461,7 @@ function:
 The syntax of capturing expressions follows that supported by the Java
 [http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html Pattern] class.
 
-== Missing Value Handling ==
+=== Missing Value Handling ===
 
 To deal with missing cell values, default values can also be specified in
 references. A default value clause is provided to assign these values. This
@@ -511,6 +511,24 @@ and literal handling. These are <tt>mm:ErrorIfEmptyID</tt>,
 <tt>mm:SkipIfEmptyLiteral</tt>, <tt>mm:WarningIfEmptyLiteral</tt>,
 <tt>mm:ProcessIfEmptyLiteral</tt>.
 
+=== Location Shifting ===
+
+One additional option is provided to deal with empty cell values. This option
+is targeted to the common case in many spreadsheets where a particular cell is
+supplied with a value and all empty cells below it are implied to have the
+same value. In this case, when these empty cells are being processed, their
+location must be shifted to the location above it containing a value. For
+example, the following expression uses this keyword to indicate that call A5
+does not contain a value for the name of the declared class then the row
+number must be shifted upwards until a value is found:
+
+  Class: @A5(mm:ShiftUp) 
+
+If no value is found, normal empty value handling processing is applied.
+Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to
+allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
+(<tt>mm:ShiftRight</tt>).
+
 == Iterating Over a Range of Cells in a Reference ==
 
 Obviously, most mappings will not just reference individual cells but will
@@ -540,23 +558,6 @@ individuals:
          hasProduct @B*, 
          hasState @*2 
 
-== Shifting ==
-
-One additional option is provided to deal with empty cell values. This option
-is targeted to the common case in many spreadsheets where a particular cell is
-supplied with a value and all empty cells below it are implied to have the
-same value. In this case, when these empty cells are being processed, their
-location must be shifted to the location above it containing a value. For
-example, the following expression uses this keyword to indicate that call A5
-does not contain a value for the name of the declared class then the row
-number must be shifted upwards until a value is found:
-
-  Class: @A5(mm:ShiftUp) 
-
-If no value is found, normal empty value handling processing is applied.
-Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to
-allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
-(<tt>mm:ShiftRight</tt>).
 
 == Supported Literal Datatype ==
 

@@ -480,39 +480,6 @@ qualification can be omitted:
 
 === Cell Content Configuration Options ===
 
-Document following options:
-
-<tt>mm:defaultID</tt>, <tt>mm:defaultLabel</tt>, <tt>mm:defaultLiteral</tt>, <tt>mm:defaultLocationValue</tt>
-
-== Iterating Over a Range of Cells in a Reference ==
-
-Obviously, most mappings will not just reference individual cells but will
-instead iterate of a range of columns or rows in a spreadsheet. The wildcard
-character '*' can then be used in references to refer to the current column
-and/or row in an iteration. MappingMaster provides a graphical interface to
-specify these ranges. (They will soon be supported in the DSL.)
-
-Example references using this wildcard notation include:
-
-* @A3 
-* @A* 
-* @**
-
-For example, an expression that iterates over the grid D4 to G6 to create an
-individual of class <tt>Sale</tt> for each cell can be written:
-
-  Individual: @** 
-  Types: Sale **
-
-This expression can be extended to assign property values to these
-individuals:
-
-  Individual: @** 
-  Types: Sale 
-  Facts: hasAmount @**, 
-         hasProduct @B*, 
-         hasState @*2 
-
 == Missing Value Handling ==
 
 To deal with missing cell values, default values can also be specified in
@@ -562,6 +529,37 @@ and literal handling. These are <tt>mm:ErrorIfEmptyID</tt>,
 <tt>mm:ProcessIfEmptyID</tt> and <tt>mm:ErrorIfEmptyLiteral</tt>,
 <tt>mm:SkipIfEmptyLiteral</tt>, <tt>mm:WarningIfEmptyLiteral</tt>,
 <tt>mm:ProcessIfEmptyLiteral</tt>.
+
+== Iterating Over a Range of Cells in a Reference ==
+
+Obviously, most mappings will not just reference individual cells but will
+instead iterate of a range of columns or rows in a spreadsheet. The wildcard
+character '*' can then be used in references to refer to the current column
+and/or row in an iteration. MappingMaster provides a graphical interface to
+specify these ranges. (They will soon be supported in the DSL.)
+
+Example references using this wildcard notation include:
+
+* @A3 
+* @A* 
+* @**
+
+For example, an expression that iterates over the grid D4 to G6 to create an
+individual of class <tt>Sale</tt> for each cell can be written:
+
+  Individual: @** 
+  Types: Sale **
+
+This expression can be extended to assign property values to these
+individuals:
+
+  Individual: @** 
+  Types: Sale 
+  Facts: hasAmount @**, 
+         hasProduct @B*, 
+         hasState @*2 
+
+== Shifting ==
 
 One additional option is provided to deal with empty cell values. This option
 is targeted to the common case in many spreadsheets where a particular cell is

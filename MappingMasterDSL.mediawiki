@@ -273,8 +273,7 @@ This clause is usually indicated by the '='
 character immediately after the encoding specification keyword and is followed
 by a parenthesis-enclosed, comma-separated list of ''value specifications'',
 which are appended to each other. These value specifications can be cell
-references, quoted values, regular expressions containing capturing groups
-(see [http://protege.cim3.net/cgi-bin/wiki.pl?MappingMasterDSL#nidBPS below]),
+references, quoted values, regular expressions containing capturing groups, 
 or inbuilt text processing functions.
 
 === Basic Cell Content Processing ===
@@ -327,7 +326,8 @@ single function can be used.
 
 === decimalFormat and printf ===
 
-<tt>decimalFormat</tt> and <tt>printf</tt> follow the standard Java specifications for the <tt>DecimalFormat</tt> class (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html) and  the<tt>String.format</tt> method.
+<tt>decimalFormat</tt> and <tt>printf</tt> support formatting of textual and numerical content.
+Their behavior follows the standard Java specifications for the <tt>DecimalFormat</tt> class (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html) and the<tt>String.format</tt> method.
 
 <tt>mm:decimalFormat</tt> can use used as follows:
 
@@ -531,7 +531,7 @@ allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
 
 === Literals ===
 
-Mapping Master has several directives to handle literals.
+Mapping Master has several directives to handle the assignment of values to literals.
 
 Document <tt>xml:lang</tt> and <tt>rdf:PlainLiteral</tt>.
 
@@ -539,6 +539,12 @@ Mapping Master currently supports the following datatypes:
 
 xsd:string, xsd:boolean, xsd:byte, xsd:short, xsd:int, xsd:long, xsd:float, xsd:double, 
 xsd:integer,  xsd:decimal, xsd:dateTime, xsd:date, xsd:time, xsd:Duration, rdf:PlainLiteral, rdf:XMLLiteral
+
+=== IRIs ===
+
+Mapping Master has several directives to customize the IRI creation process.
+
+Document: <tt>mm:iri</tt>, <tt>mm:camelCaseEncode</tt>, <tt>mm:snakeCaseEncode</tt>, <tt>mm:uuidEncode</tt>, <tt>mm:hashEncode</tt>
 
 == Iterating Over a Range of Cells in a Reference ==
 

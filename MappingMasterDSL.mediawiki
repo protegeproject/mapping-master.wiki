@@ -4,7 +4,7 @@ spreadsheet content to OWL ontologies. This language is based on the
 Syntax], which is itself a DSL for describing OWL ontologies. The Manchester
 Syntax supports the declarative specification of OWL axioms. 
 
-An introduction to the Manchester Syntax can be found [http://www.w3.org/TR/owl2-manchester-syntax/here]. 
+An introduction to the Manchester Syntax can be found [http://www.w3.org/TR/owl2-manchester-syntax here]. 
 A set of example Manchester Syntax expressions can be found in the [http://www.w3.org/TR/owl2-manchester-syntax/#Quick_Reference Quick Reference] section of that document.
 
 For example, a Manchester Syntax declaration of an OWL named class

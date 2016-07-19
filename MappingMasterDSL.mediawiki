@@ -254,18 +254,12 @@ annotation value 'A sellable product' it can be referred as follows:
 A sellable product will be resolved through an annotation value to the class
 <tt>Product</tt> when this expression is processed.
 
-=== More Advanced Reference Resolution ===
+=== Reference Resolution Configuration Options ===
 
 Document the following options:
 
-   <tt>mm:ResolveIfOWLEntityExists</tt>
-   <tt>mm:SkipIfOWLEntityExists</tt>
-   <tt>mm:WarningIfOWLEntityExists</tt>
-   <tt>mm:ErrorIfOWLEntityExists</tt>
-   <tt>mm:CreateIfOWLEntityDoesNotExist</tt>
-   <tt>mm:SkipIfOWLEntityDoesNotExist</tt>
-   <tt>mm:WarningIfOWLEntityDoesNotExist</tt>
-   <tt>mm:ErrorIfOWLEntityDoesNotExist</tt>
+<tt>mm:defaultPrefix</tt>, <tt>mm:defaultNamespace</tt>, <tt>mm:defaultLanguage</tt>, <tt>mm:ResolveIfOWLEntityExists</tt>, <tt>mm:SkipIfOWLEntityExists</tt>, <tt>mm:WarningIfOWLEntityExists</tt>, <tt>mm:ErrorIfOWLEntityExists</tt>, <tt>mm:CreateIfOWLEntityDoesNotExist</tt>, <tt>mm:SkipIfOWLEntityDoesNotExist</tt>, <tt>mm:WarningIfOWLEntityDoesNotExist</tt>, <tt>mm:ErrorIfOWLEntityDoesNotExist</tt>,
+<tt>mm:ProcessIfEmptyLabel</tt>, <tt>mm:ErrorIfEmptyLabel</tt>, <tt>mm:WarningIfEmptyLabel</tt>, <tt>mm:SkipIfEmptyLabel</tt> 
 
 == Processing Cell Content ==
 
@@ -483,6 +477,12 @@ qualification can be omitted:
 
   Individual: @A5 
   Facts: hasItems @B5(mm:prepend("Sale:")) 
+
+=== Cell Content Configuration Options ===
+
+Document following options:
+
+<tt>mm:defaultID</tt>, <tt>mm:defaultLabel</tt>, <tt>mm:defaultLiteral</tt>, <tt>mm:defaultLocationValue</tt>
 
 == Iterating Over a Range of Cells in a Reference ==
 

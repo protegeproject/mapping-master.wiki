@@ -329,18 +329,6 @@ Value processing functions can also used outside of value specification
 clauses - but only if these clause are not used in a reference, and only a
 single function can be used.
 
-For example, assuming default <tt>rdfs:label</tt> encoding, the string "_MM"
-can be appended to a generated label as follows using the <tt>mm:append</tt>
-function:
-
-  Individual: @A2(mm:append("_MM")) 
-
-Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
-periods when processing literals:
-
-  Individual: @A2 
-  Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
-
 === decimalFormat and printf ===
 
 <tt>decimalFormat</tt> and <tt>printf</tt> follow the standard Java specifications for the <tt>DecimalFormat</tt> class (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html) and  the<tt>String.format</tt> method.
@@ -398,6 +386,12 @@ assignment, the <tt>mm:replaceAll</tt> function can be used as follows:
   Individual: @A5 
   Facts: hasItems @B5(mm:replaceAll("[^a-zA-Z0-9]","")) 
 
+Similarly, the <tt>mm:replace</tt> method can be used to replace commas with
+periods when processing literals:
+
+  Individual: @A2 
+  Facts: hasSalary @A3(xsd:float mm:replace(",", ".")) 
+
 === Prepending ===
 
 The <tt>mm:prepend</tt> method can be used as follows to simplify
@@ -409,6 +403,14 @@ The expression can be further simplified by omitting the explicit
 <tt>rdfs:label</tt> qualification if it is the default:
 
   Class: @A5(mm:prepend("Sale:")) 
+
+The <tt>append</tt> method works similarly.
+
+For example, assuming default <tt>rdfs:label</tt> encoding, the string "_MM"
+can be appended to a generated label as follows using the <tt>mm:append</tt>
+function:
+
+  Individual: @A2(mm:append("_MM")) 
 
 === Extracting Values Using Regular Expressions ===
 

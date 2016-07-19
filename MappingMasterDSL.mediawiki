@@ -529,6 +529,17 @@ Similar directives provide for shifting down (<tt>mm:ShiftDown</tt>), and to
 allow shifting to the left (<tt>mm:ShiftLeft</tt>), or to the right
 (<tt>mm:ShiftRight</tt>).
 
+=== Literals ===
+
+Mapping Master has several directives to handle literals.
+
+Document <tt>xml:lang</tt> and <tt>rdf:PlainLiteral</tt>.
+
+Mapping Master currently supports the following datatypes:
+
+xsd:string, xsd:boolean, xsd:byte, xsd:short, xsd:int, xsd:long, xsd:float, xsd:double, 
+xsd:integer,  xsd:decimal, xsd:dateTime, xsd:date, xsd:time, xsd:Duration, rdf:PlainLiteral, rdf:XMLLiteral
+
 == Iterating Over a Range of Cells in a Reference ==
 
 Obviously, most mappings will not just reference individual cells but will
@@ -558,24 +569,6 @@ individuals:
          hasProduct @B*, 
          hasState @*2 
 
-
-== Supported Literal Datatype ==
-
-The language specification supports several primary datatypes as follows:
-
-* xsd:string
-* xsd:boolean
-* xsd:double
-* xsd:float
-* xsd:long
-* xsd:integer
-* xsd:short
-* xsd:byte
-* xsd:decimal
-* xsd:dateTime
-* xsd:date
-* xsd:time
-* rdf:PlainLiteral
 
 == Manchester Syntax Coverage ==
 

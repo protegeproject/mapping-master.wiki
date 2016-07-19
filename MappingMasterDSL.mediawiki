@@ -2,8 +2,10 @@ MappingMaster uses a domain specific language (DSL) to define mappings from
 spreadsheet content to OWL ontologies. This language is based on the
 [http://www.w3.org/TR/owl2-manchester-syntax/ Manchester OWL
 Syntax], which is itself a DSL for describing OWL ontologies. The Manchester
-Syntax supports the declarative specification of OWL axioms. Some example
-Manchester Syntax expressions can be found [http://www.w3.org/TR/owl2-manchester-syntax/#Quick_Reference here].
+Syntax supports the declarative specification of OWL axioms. 
+
+An introduction to the Manchester Syntax can be found [http://www.w3.org/TR/owl2-manchester-syntax/here]. 
+A set of example Manchester Syntax expressions can be found in the [http://www.w3.org/TR/owl2-manchester-syntax/#Quick_Reference Quick Reference] section of that document.
 
 For example, a Manchester Syntax declaration of an OWL named class
 <tt>Gum</tt> that is a subclass of a named class called <tt>Product</tt> can
@@ -307,7 +309,7 @@ value specifications. At present, several methods are supported. These include
 <tt>mm:append</tt>, <tt>mm:toLowerCase</tt>,
 <tt>mm:toUpperCase</tt>, <tt>mm:trim</tt>, <tt>mm:reverse</tt>, and <tt>mm:printf</tt>, <tt>mm:decimalFormat</tt>.
 These methods take zero or more arguments and return a value. Supplied
-arguments may be quoted string or a references.
+arguments may be any combination of quoted strings or references.
 
 An expression to convert the contents of cell A5 to upper case before label
 assignment can be written:

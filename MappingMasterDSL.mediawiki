@@ -30,14 +30,17 @@ used in four main ways:
 Using one of these approaches, each reference within an expression is thus
 resolved during preprocessing to a named OWL entity, a data type, or a literal. The resulting expression can then be executed by a standard Manchester Syntax processor.
 
-== Basic References Use In Expressions ==
+== References ==
 
 Reference in the MappingMaster DSL are prefixed by the character @. These are
 generally followed by an Excel-style cell reference. In the standard Excel
 cell notation, cells extend from A1 in the top left corner of a sheet within a
 spreadsheet to successively higher columns and rows, with alpha characters
-referring to columns and numerical values referring to rows . For example, a
-reference to cell A5 in a spreadsheet is written as follows:
+referring to columns and numerical values referring to rows .
+
+=== Basic References Use ===
+
+For example, a reference to cell A5 in a spreadsheet is written as follows:
 
   @A5 
 
@@ -136,7 +139,7 @@ exist.
 As mentioned, OWL entities specified through cell references are created on
 demand by default, though they may also refer to previously declared entities.
 
-== Specifying the Type of a Reference ==
+=== Specifying the Type of a Reference ===
 
 In the above state declaration example, reference @D2 clearly refers to an OWL
 individual. However, the type cannot always be inferred and ambiguities may

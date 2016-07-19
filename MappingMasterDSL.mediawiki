@@ -264,8 +264,7 @@ Document the following options:
 == Processing Cell Content ==
 
 The default behavior is to directly use the contents of the referenced cell. 
-However, this default can be overridden using an
-optional ''value specification clause''. 
+However, this default can be overridden using an optional ''value specification clause''. 
 
 This clause is usually indicated by the '='
 character immediately after the encoding specification keyword and is followed

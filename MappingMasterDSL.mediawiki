@@ -468,12 +468,10 @@ The syntax of capturing expressions follows that supported by the Java
 
 Mapping Master has several directives to handle the assignment of values to literals.
 
-Document <tt>xml:lang</tt> and <tt>rdf:PlainLiteral</tt>.
-
 Mapping Master currently supports the following datatypes:
 
-xsd:string, xsd:boolean, xsd:byte, xsd:short, xsd:int, xsd:long, xsd:float, xsd:double, 
-xsd:integer,  xsd:decimal, xsd:dateTime, xsd:date, xsd:time, xsd:Duration, rdf:PlainLiteral, rdf:XMLLiteral
+```xsd:string```, ```xsd:boolean```, ```xsd:byte```, ```xsd:short```, ```xsd:int```, ```xsd:long```, ```xsd:float```, ```xsd:double```, 
+```xsd:integer```,  ```xsd:decimal```, ```xsd:dateTime```, ```xsd:date```, ```xsd:time```, ```xsd:Duration```, ```rdf:PlainLiteral```, ```rdf:XMLLiteral```
 
 === IRIs ===
 

@@ -129,16 +129,12 @@ written:
   Class: Sale 
   SubClassOf: (hasAmount value @D4) 
 
-In general, OWL entities named explicitly in a MappingMaster expression must
+In general, OWL entities named explicitly in a MappingMaster expression (as 
+opposed to resolved through a reference) must
 already exist in the target ontology. In these examples, the classes
 <tt>Sale</tt>, <tt>SalesItem</tt> and <tt>FlavouredGum</tt>, and properties
 <tt>hasAmount</tt>, <tt>hasStateName</tt> and <tt>hasSource</tt> must already
 exist.
-
-As mentioned, OWL entities specified through cell references are created on
-demand by default, though they may also refer to previously declared entities.
-See [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL#reference-resolution below] 
-for more information on this resolution process.
 
 === Specifying the Type of a Reference ===
 

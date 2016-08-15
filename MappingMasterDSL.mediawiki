@@ -151,7 +151,7 @@ For example, in the expression
     Class: Sale 
     SubClassOf: (@A3 value @D4) 
 
-the reference <tt>@A3</tt> could refer to an object, data, or annotation property, and reference <tt>@D4</tt> could be either an OWL individual or literal.
+the reference <tt>@A3</tt> could refer to an object, data, or annotation property, and reference <tt>@D4</tt> could be either an OWL individual or a literal.
 
 To deal with this situation, Mapping Master supports explicit entity type specification.
 Specifically, a reference may be optionally followed by a parenthesis-enclosed

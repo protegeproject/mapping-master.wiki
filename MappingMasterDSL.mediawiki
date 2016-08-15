@@ -590,17 +590,17 @@ The DSL does not support the entire Manchester Syntax. The following clauses are
 
 == Configuration Options ==
 
-A set of global defaults can be specified for entity types and name encoding.
+A set of global defaults can be specified for reference directives.
 The language has a number of clauses to specify these defaults.
 
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* '''mm:DefaultNameEncoding=rdf:ID''' Encode entity names as rdf:ID by default 
-* '''mm:DefaultEntityType=owl:Class''' If an entity type cannot be inferred, use owl:Class 
+* '''mm:DefaultNameEncoding=rdf:ID''' Encode entity names as <tt>rdf:ID</tt> by default 
+* '''mm:DefaultEntityType=Class''' If an entity type cannot be inferred, use <tt>Class</tt> 
 * '''mm:DefaultPropertyType=owl:ObjectProperty''' If we are expecting a property, use an OWL object property 
-* '''mm:DefaultPropertyValueType=xsd:String''' If we are expecting a (datatype or object) property value, use xsd:String 
-* '''mm:DefaultDataPropertyValueType=xsd:String''' If we are expecting a data property value, use xsd:String 
+* '''mm:DefaultPropertyValueType=xsd:String''' If we are expecting a (datatype or object) property value, use <tt>xsd:string</tt>
+* '''mm:DefaultDataPropertyValueType=xsd:String''' If we are expecting a data property value, use <tt>xsd:string</tt> 
 
 == Summary ==
 

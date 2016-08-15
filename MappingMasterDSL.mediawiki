@@ -330,7 +330,7 @@ single function can be used.
 === decimalFormat and printf ===
 
 <tt>decimalFormat</tt> and <tt>printf</tt> support formatting of textual and numerical content.
-Their behavior follows the standard Java specifications for the <tt>DecimalFormat</tt> class (see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html) and the<tt>String.format</tt> method.
+Their behavior follows the standard Java specifications for the [https://docs.oracle.com/javase/tutorial/java/data/numberformat.html DecimalFormat] class and the <tt>String.format</tt> method.
 
 <tt>mm:decimalFormat</tt> can use used as follows:
 

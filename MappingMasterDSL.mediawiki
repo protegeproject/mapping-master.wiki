@@ -335,7 +335,7 @@ Their behavior follows the standard Java specifications for the [https://docs.or
 
   Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00", @A1))
 
-When A1="23000.2" this will render:
+When the value of cell <tt>A1</tt> is "23000.2" this will render:
 
    Individual: Fred Facts: hasSalary "23,000.20"
 
@@ -343,7 +343,7 @@ Here is an example of <tt>mm:printf</tt>:
 
    Class: @A1(mm:printf("A_%s", @A1))
 
-When A1="Car" this will render:
+When  value of cell <tt>A1</tt> is "Car" this will render:
 
    Class: A_Car
 

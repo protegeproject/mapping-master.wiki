@@ -462,11 +462,9 @@ function:
   Facts: hasForename @A2(mm:capturing("(\S+)")
 
 The syntax of capturing expressions follows that supported by the Java
-[http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html Pattern] class.
+[Pattern](http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html) class.
 
 === Literals ===
-
-Mapping Master has several directives to handle the assignment of values to literals.
 
 Mapping Master currently supports the following datatypes:
 

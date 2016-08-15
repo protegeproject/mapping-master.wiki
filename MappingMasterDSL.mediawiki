@@ -470,8 +470,8 @@ Mapping Master has several directives to handle the assignment of values to lite
 
 Mapping Master currently supports the following datatypes:
 
-```xsd:string```, ```xsd:boolean```, ```xsd:byte```, ```xsd:short```, ```xsd:int```, ```xsd:long```, ```xsd:float```, ```xsd:double```, 
-```xsd:integer```,  ```xsd:decimal```, ```xsd:dateTime```, ```xsd:date```, ```xsd:time```, ```xsd:Duration```, ```rdf:PlainLiteral```, ```rdf:XMLLiteral```
+<tt>xsd:string</tt>, <tt>xsd:boolean</tt>, <tt>xsd:byte</tt>, <tt>xsd:short</tt>, <tt>xsd:int</tt>, <tt>xsd:long</tt>, <tt>xsd:float</tt>, <tt>xsd:double</tt>, 
+<tt>xsd:integer</tt>,  <tt>xsd:decimal</tt>, <tt>xsd:dateTime</tt>, <tt>xsd:date</tt>, <tt>xsd:time</tt>, <tt>xsd:Duration</tt>, <tt>rdf:PlainLiteral</tt>, <tt>rdf:XMLLiteral</tt>
 
 === IRIs ===
 

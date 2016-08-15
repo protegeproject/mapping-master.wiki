@@ -462,7 +462,7 @@ function:
   Facts: hasForename @A2(mm:capturing("(\S+)")
 
 The syntax of capturing expressions follows that supported by the Java
-[Pattern](http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html) class.
+[http://download.oracle.com/javase/1.4.2/docs/api/java/util/regex/Pattern.html Pattern] class.
 
 === Literals ===
 

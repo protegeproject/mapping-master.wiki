@@ -138,15 +138,15 @@ exist.
 
 === Specifying the Type of a Reference ===
 
-In the following example
+In the expression
 
    Class: @A5 
    SubClassOf: Drug 
 
 reference <tt>@A5</tt> clearly refers to an OWL class. 
 However, the reference type cannot always be inferred unambiguously. 
-To deal with this case, Mapping Master supports explicit entity type specification.
 
+To deal with this case, Mapping Master supports explicit entity type specification.
 Specifically, a reference may be optionally followed by a parenthesis-enclosed
 entity type specification to explicitly declare the type of referenced entity.
 This specification can indicate that the entity is a named OWL class, an OWL

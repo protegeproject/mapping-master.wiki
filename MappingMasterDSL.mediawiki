@@ -375,8 +375,7 @@ Which is also equivalent to:
 
 The <tt>mm:replace</tt> and <tt>mm:replaceAll</tt> functions follow from the
 associated methods in the standard Java
-[http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html
-String] class.
+[http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html String] class.
 
 For example, to remove all non alphanumeric characters from a cell before
 assignment, the <tt>mm:replaceAll</tt> function can be used as follows:

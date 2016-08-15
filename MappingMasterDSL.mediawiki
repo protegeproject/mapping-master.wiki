@@ -146,7 +146,14 @@ In the expression
 reference <tt>@A5</tt> clearly refers to an OWL class. 
 However, the reference type cannot always be inferred unambiguously. 
 
-To deal with this case, Mapping Master supports explicit entity type specification.
+For example, in the expression
+
+    Class: Sale 
+    SubClassOf: (@A3 value @D4) 
+
+the reference <tt>@A3</tt> could refer to an object, data, or annotation property, and reference <tt>@D4</tt> could be either an OWL individual or literal.
+
+To deal with this situation, Mapping Master supports explicit entity type specification.
 Specifically, a reference may be optionally followed by a parenthesis-enclosed
 entity type specification to explicitly declare the type of referenced entity.
 This specification can indicate that the entity is a named OWL class, an OWL
@@ -155,7 +162,7 @@ MappingMaster keywords to specify the types are the standard Manchester Syntax
 keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, <tt>AnnotationProperty</tt> and
 <tt>Individual</tt>, plus any XSD type name (e.g., <tt>xsd:int</tt>).
 
-Using this specification, the above drug declaration, for example, can be
+Using this specification, the previous drug declaration, for example, can be
 written:
 
   Class: @A5(Class) 

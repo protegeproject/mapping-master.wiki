@@ -49,11 +49,7 @@ For example, a reference to cell A5 in a spreadsheet is written as follows:
 
 The above cell specification indicates that the reference is relative, meaning
 that if a formula containing the reference is copied to another cell then the
-row and column components of the reference are updated appropriately. An
-equivalent absolute reference, again adopting Excel notation, can be written
-as follows:
-
-  @$A$5 
+row and column components of the reference are updated appropriately.
 
 Sheets can also be specified by enclosing their name in single quotes and using the
 "!" character separator between the sheet name and the cell specification:
@@ -189,6 +185,7 @@ referencing OWL entities. The three primary strategies are to:
 * Using <tt>rdf:ID</tt>s to create or resolve OWL entities. 
 * Use <tt>rdfs:label</tt> annotations to create or resolve OWL entities 
 * Create OWL entities based on the location of a cell ignoring the resolved reference value. 
+
 
 With <tt>rdf:ID</tt> encoding, and OWL entity generated from a reference
 is assigned its <tt>rdf:ID</tt> directly from the resolved reference value. Obviously,

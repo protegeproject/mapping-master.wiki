@@ -138,15 +138,19 @@ exist.
 
 === Specifying the Type of a Reference ===
 
-In the above state declaration example, reference @D2 clearly refers to an OWL
-individual. However, the type cannot always be inferred and ambiguities may
-arise regarding the type of the referenced entity. To deal with this case,
-explicit entity type specifications are supported.
+In the following example
+
+   Class: @A5 
+   SubClassOf: Drug 
+
+reference <tt>@A5</tt> clearly refers to an OWL class. 
+However, the reference type cannot always be inferred unambiguously. 
+To deal with this case, Mapping Master supports explicit entity type specification.
 
 Specifically, a reference may be optionally followed by a parenthesis-enclosed
 entity type specification to explicitly declare the type of referenced entity.
 This specification can indicate that the entity is a named OWL class, an OWL
-object or data property, or an OWL individual or a data type. The
+object, data or annotation property, an OWL named individual, or a data type. The
 MappingMaster keywords to specify the types are the standard Manchester Syntax
 keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, <tt>AnnotationProperty</tt> and
 <tt>Individual</tt>, plus any XSD type name (e.g., <tt>xsd:int</tt>).

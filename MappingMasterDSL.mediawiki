@@ -602,16 +602,14 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* <tt>mm:DefaultReferenceType=Class</tt> If a reference type cannot be inferred, use <tt>Class</tt> 
-* <tt>mm:DefaultPropertyType=ObjectProperty</tt> If we are expecting a property, use an OWL object property 
+* <tt>mm:DefaultReferenceType=Class</tt> Other possible values include <tt>NamedIndividual</tt>, <tt>ObjectProperty</tt>,
+<tt>DataProperty</tt>, <tt>AnnotationProperty</tt>, and any XSD datatype.
+* <tt>mm:DefaultPropertyType=ObjectProperty</tt> Other possible value are <tt>DataProperty</tt> and <tt>AnnotationProperty</tt>.
 * <tt>mm:DefaultPropertyValueType=xsd:string</tt> If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
-* <tt>mm:DefaultDataPropertyValueType=xsd:string</tt> If we are expecting a data property value, use <tt>xsd:string</tt> 
-
-TODO 
-
-* <tt>mm:DefaultValueEncoding=rdf:ID</tt>
-* <tt>mm:DefaultIRIEncoding=mm:CamelCaseEncoding</tt>
-* <tt>mm:DefaultShiftSetting=mm:NoShift</tt>
+* <tt>mm:DefaultDataPropertyValueType=xsd:string</tt> Other possible values include any XSD datatype. 
+* <tt>mm:DefaultValueEncoding=rdf:ID</tt> Other possible values are <tt>rdfs:Label</tt>, <tt>mm:Literal</tt> and<tt>rdfs:Location</tt>.
+* <tt>mm:DefaultIRIEncoding=mm:CamelCaseEncoding</tt> Other passible values are <tt>mm:NoEncode</tt>, <tt>mm:NoSnakeCaseEncode</tt>, <tt>mm:UUIDEncode</tt> and <tt>mm:HashEncode</tt>.
+* <tt>mm:DefaultShiftSetting=mm:NoShift</tt> Other possible values are <tt>mm:ShiftUp</tt>, <tt>mm:ShiftDown</tt>, <tt>mm:ShiftLeft</tt>, and <tt>mm:ShiftRight</tt>.
 * <tt>mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation</tt>
 * <tt>mm:DefaultEmptyLiteralSetting=mm:WarningIfEmptyLiteral</tt>
 * <tt>mm:DefaultEmptyRDFIDSetting=mm:WarningIfEmptyRDFID</tt>

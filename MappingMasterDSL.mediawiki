@@ -602,11 +602,28 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* '''mm:DefaultNameEncoding=rdf:ID''' Encode entity names as <tt>rdf:ID</tt> by default 
-* '''mm:DefaultEntityType=Class''' If an entity type cannot be inferred, use <tt>Class</tt> 
+* '''mm:DefaultReferenceType=Class''' If a reference type cannot be inferred, use <tt>Class</tt> 
 * '''mm:DefaultPropertyType=ObjectProperty''' If we are expecting a property, use an OWL object property 
 * '''mm:DefaultPropertyValueType=xsd:string''' If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
 * '''mm:DefaultDataPropertyValueType=xsd:string''' If we are expecting a data property value, use <tt>xsd:string</tt> 
+
+TODO 
+* '''mm:DefaultValueEncoding=mm:RDFID'''
+* '''mm:DefaultIRIEncoding=mm:CamelCaseEncoding'''
+* '''mm:DefaultShiftSetting=mm:NoShift'''
+* '''mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation'''
+* '''mm:DefaultEmptyLiteralSetting=mm:WarningIfEmptyLiteral'''
+* '''mm:DefaultEmptyRDFIDSetting=mm:WarningIfEmptyRDFID'''
+* '''mm:DefaultEmptyRDFSLabelSetting=mm:WarningIfEmptyRDFSLabel'''
+* '''mm:DefaultIfOWLEntityExistsSetting=mm:ResolveIfOWLEntityExists'''
+* '''mm:DefaultIfOWLEntityDoesNotExistSetting=mm:CreateIfOWLEntityDoesNotExist'''
+* '''mm:DefaultLocationValue=""'''
+* '''mm:DefaultLiteralValue=""'''
+* '''mm:DefaultRDFID=""'''
+* '''mm:DefaultRDFSLabel=""'''
+* '''mm:DefaultLanguage=""'''
+* '''mm:DefaultPrefix=""'''
+* '''mm:DefaultNamespace=""'''
 
 == Summary ==
 

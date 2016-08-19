@@ -602,27 +602,26 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* <tt>mm:DefaultReferenceType=Class</tt> Other possible values include <tt>NamedIndividual</tt>, <tt>ObjectProperty</tt>,
-<tt>DataProperty</tt>, <tt>AnnotationProperty</tt>, and any XSD datatype.
-* <tt>mm:DefaultPropertyType=ObjectProperty</tt> Other possible value are <tt>DataProperty</tt> and <tt>AnnotationProperty</tt>.
-* <tt>mm:DefaultPropertyValueType=xsd:string</tt> If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
-* <tt>mm:DefaultDataPropertyValueType=xsd:string</tt> Other possible values include any XSD datatype. 
-* <tt>mm:DefaultValueEncoding=rdf:ID</tt> Other possible values are <tt>rdfs:Label</tt>, <tt>mm:Literal</tt> and<tt>rdfs:Location</tt>.
-* <tt>mm:DefaultIRIEncoding=mm:CamelCaseEncoding</tt> Other passible values are <tt>mm:NoEncode</tt>, <tt>mm:NoSnakeCaseEncode</tt>, <tt>mm:UUIDEncode</tt> and <tt>mm:HashEncode</tt>.
-* <tt>mm:DefaultShiftSetting=mm:NoShift</tt> Other possible values are <tt>mm:ShiftUp</tt>, <tt>mm:ShiftDown</tt>, <tt>mm:ShiftLeft</tt>, and <tt>mm:ShiftRight</tt>.
-* <tt>mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation</tt>
-* <tt>mm:DefaultEmptyLiteralSetting=mm:WarningIfEmptyLiteral</tt>
-* <tt>mm:DefaultEmptyRDFIDSetting=mm:WarningIfEmptyRDFID</tt>
-* <tt>mm:DefaultEmptyRDFSLabelSetting=mm:WarningIfEmptyRDFSLabel</tt>
-* <tt>mm:DefaultIfOWLEntityExistsSetting=mm:ResolveIfOWLEntityExists</tt>
-* <tt>mm:DefaultIfOWLEntityDoesNotExistSetting=mm:CreateIfOWLEntityDoesNotExist</tt>
-* <tt>mm:DefaultLocationValue=""</tt>
-* <tt>mm:DefaultLiteralValue=""</tt>
-* <tt>mm:DefaultRDFID=""</tt>
-* <tt>mm:DefaultRDFSLabel=""</tt>
-* <tt>mm:DefaultLanguage=""</tt>
-* <tt>mm:DefaultPrefix=""</tt>
-* <tt>mm:DefaultNamespace=""</tt>
+* <tt>mm:DefaultReferenceType</tt> Current default is <tt>Class</tt>. Other possible values include <tt>NamedIndividual</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, <tt>AnnotationProperty</tt>, and any XSD datatype.
+* <tt>mm:DefaultPropertyType</tt> Current default is <tt>ObjectProperty</tt>. Other possible value are <tt>DataProperty</tt> and <tt>AnnotationProperty</tt>.
+* <tt>mm:DefaultPropertyValueType</tt> Current default is <tt>xsd:string</tt> If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
+* <tt>mm:DefaultDataPropertyValueType</tt> Current default is <tt>xsd:string</tt>. Other possible values include any XSD datatype. 
+* <tt>mm:DefaultValueEncoding</tt> Current default is <tt>rdf:ID</tt>. Other possible values are <tt>rdfs:Label</tt>, <tt>mm:Literal</tt> and<tt>rdfs:Location</tt>.
+* <tt>mm:DefaultIRIEncoding</tt> Current default is <tt>mm:CamelCaseEncoding</tt>. Other passible values are <tt>mm:NoEncode</tt>, <tt>mm:NoSnakeCaseEncode</tt>, <tt>mm:UUIDEncode</tt> and <tt>mm:HashEncode</tt>.
+* <tt>mm:DefaultShiftSetting</tt> Current default is <tt>mm:NoShift</tt>. Other possible values are <tt>mm:ShiftUp</tt>, <tt>mm:ShiftDown</tt>, <tt>mm:ShiftLeft</tt>, and <tt>mm:ShiftRight</tt>.
+* <tt>mm:DefaultEmptyLocationSetting</tt> Current default is <tt>mm:WarningIfEmptyLocation</tt>.
+* <tt>mm:DefaultEmptyLiteralSetting</tt> Current default is <tt>mm:WarningIfEmptyLiteral</tt>.
+* <tt>mm:DefaultEmptyRDFIDSetting</tt> Current default is <tt>mm:WarningIfEmptyRDFID</tt>.
+* <tt>mm:DefaultEmptyRDFSLabelSetting</tt> Current default is <tt>mm:WarningIfEmptyRDFSLabel</tt>.
+* <tt>mm:DefaultIfOWLEntityExistsSetting</tt> Current default is <tt>mm:ResolveIfOWLEntityExists</tt>.
+* <tt>mm:DefaultIfOWLEntityDoesNotExistSetting</tt> Current default is <tt>mm:CreateIfOWLEntityDoesNotExist</tt>.
+* <tt>mm:DefaultLocationValue</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultLiteralValue</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultRDFID</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultRDFSLabel</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultLanguage</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultPrefix</tt> Current default is <tt>""</tt>.
+* <tt>mm:DefaultNamespace</tt> Current default is <tt>""</tt>.
 
 == Summary ==
 

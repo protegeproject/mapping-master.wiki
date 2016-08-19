@@ -608,7 +608,7 @@ current defaults.
 * '''mm:DefaultDataPropertyValueType=xsd:string''' If we are expecting a data property value, use <tt>xsd:string</tt> 
 
 TODO 
-* '''mm:DefaultValueEncoding=mm:RDFID'''
+* '''mm:DefaultValueEncoding=rdf:ID'''
 * '''mm:DefaultIRIEncoding=mm:CamelCaseEncoding'''
 * '''mm:DefaultShiftSetting=mm:NoShift'''
 * '''mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation'''

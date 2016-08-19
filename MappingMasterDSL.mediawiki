@@ -602,28 +602,29 @@ The language has a number of clauses to specify these defaults.
 The following examples illustrate the use of these clauses together with the
 current defaults.
 
-* '''mm:DefaultReferenceType=Class''' If a reference type cannot be inferred, use <tt>Class</tt> 
-* '''mm:DefaultPropertyType=ObjectProperty''' If we are expecting a property, use an OWL object property 
-* '''mm:DefaultPropertyValueType=xsd:string''' If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
-* '''mm:DefaultDataPropertyValueType=xsd:string''' If we are expecting a data property value, use <tt>xsd:string</tt> 
+* <tt>mm:DefaultReferenceType=Class</tt> If a reference type cannot be inferred, use <tt>Class</tt> 
+* <tt>mm:DefaultPropertyType=ObjectProperty</tt> If we are expecting a property, use an OWL object property 
+* <tt>mm:DefaultPropertyValueType=xsd:string</tt> If we are expecting a (data or annotation) property value, use <tt>xsd:string</tt>
+* <tt>mm:DefaultDataPropertyValueType=xsd:string</tt> If we are expecting a data property value, use <tt>xsd:string</tt> 
 
 TODO 
-* '''mm:DefaultValueEncoding=rdf:ID'''
-* '''mm:DefaultIRIEncoding=mm:CamelCaseEncoding'''
-* '''mm:DefaultShiftSetting=mm:NoShift'''
-* '''mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation'''
-* '''mm:DefaultEmptyLiteralSetting=mm:WarningIfEmptyLiteral'''
-* '''mm:DefaultEmptyRDFIDSetting=mm:WarningIfEmptyRDFID'''
-* '''mm:DefaultEmptyRDFSLabelSetting=mm:WarningIfEmptyRDFSLabel'''
-* '''mm:DefaultIfOWLEntityExistsSetting=mm:ResolveIfOWLEntityExists'''
-* '''mm:DefaultIfOWLEntityDoesNotExistSetting=mm:CreateIfOWLEntityDoesNotExist'''
-* '''mm:DefaultLocationValue=""'''
-* '''mm:DefaultLiteralValue=""'''
-* '''mm:DefaultRDFID=""'''
-* '''mm:DefaultRDFSLabel=""'''
-* '''mm:DefaultLanguage=""'''
-* '''mm:DefaultPrefix=""'''
-* '''mm:DefaultNamespace=""'''
+
+* <tt>mm:DefaultValueEncoding=rdf:ID</tt>
+* <tt>mm:DefaultIRIEncoding=mm:CamelCaseEncoding</tt>
+* <tt>mm:DefaultShiftSetting=mm:NoShift</tt>
+* <tt>mm:DefaultEmptyLocationSetting=mm:WarningIfEmptyLocation</tt>
+* <tt>mm:DefaultEmptyLiteralSetting=mm:WarningIfEmptyLiteral</tt>
+* <tt>mm:DefaultEmptyRDFIDSetting=mm:WarningIfEmptyRDFID</tt>
+* <tt>mm:DefaultEmptyRDFSLabelSetting=mm:WarningIfEmptyRDFSLabel</tt>
+* <tt>mm:DefaultIfOWLEntityExistsSetting=mm:ResolveIfOWLEntityExists</tt>
+* <tt>mm:DefaultIfOWLEntityDoesNotExistSetting=mm:CreateIfOWLEntityDoesNotExist</tt>
+* <tt>mm:DefaultLocationValue=""</tt>
+* <tt>mm:DefaultLiteralValue=""</tt>
+* <tt>mm:DefaultRDFID=""</tt>
+* <tt>mm:DefaultRDFSLabel=""</tt>
+* <tt>mm:DefaultLanguage=""</tt>
+* <tt>mm:DefaultPrefix=""</tt>
+* <tt>mm:DefaultNamespace=""</tt>
 
 == Summary ==
 

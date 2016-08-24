@@ -13,19 +13,23 @@ Assume we have the following simple spreadsheet with a column listing person nam
 
 Using an existing OWL ontology defining the classes <tt>Person</tt> and <tt>Country</tt> we would like Mapping Master to create individuals for all persons and countries listed in the spreadsheet.
 
-We can do this as follows with the following two Mapping Master expressions:
+We can do this creation with the following two Mapping Master expressions:
 
   Individual: @A* 
 
   Individual: @B*
 
-We would also like to use the object property <tt>hasCountryOfBirth</tt> to establish relationships between persons and thei country of birth. We can express this using the following Mapping Master expression:
+As described in [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL language definition], 
+the <tt>@</tt> symbol is used here to specify a range of spreadsheet cells. 
+A new individual is created using the content of each resolved cell as the individual name.
+
+We would also like to use the object property <tt>hasCountryOfBirth</tt> to establish relationships between persons and their country of birth. 
+We can express this using the following Mapping Master expression:
 
   Individual: @A* 
     Facts: hasCountryOfBirth: @B*
 
 A more complex example of using Mapping Master from within the Cellfie plugin can be found [https://github.com/protegeproject/cellfie-plugin/wiki/Grocery-Tutorial here].  
-A full description of the Mapping Master DSL can be found [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL here].
 
 === Publications ===
 

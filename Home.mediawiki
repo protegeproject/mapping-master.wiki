@@ -16,8 +16,8 @@ MappingMaster was written by Martin O'Connor at [http://bmir.stanford.edu/ Stanf
 
 === How can I get help? ===
 
-Questions and comments on MappingMaster should be sent to the Protege-OWL
-mailing list (protege-owl at lists dot stanford dot edu). This list is
-monitored by the developers of this plugin.
+If you have questions about this library, please go to the main
+Protégé website and subscribe to the [http://protege.stanford.edu/support.php#mailingListSupport Protégé Developer Support
+mailing list]. After subscribing, send messages to protege-dev at lists.stanford.edu.
 
 

@@ -3,6 +3,26 @@ MappingMaster is an open source library that can be used to transform the conten
 * '''Domain Specific Language''' Mappings in MappingMaster are specified using a domain specific language (DSL). This DSL is documented [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL here].
 * '''Cellfie Plugin for Protege 5.0''' A new import tool for spreadsheet based on the MappingMaster's DSL specification. An introduction to the tool is documented [https://github.com/protegeproject/cellfie-plugin/wiki here]. 
 
+=== Getting Started ===
+
+The following example shows how Mapping Master can be used to create OWL entities from spreadsheet content and to create relationships between those entities.
+
+Assume we have the following simple spreadsheet with a column listing person names together with a column listing their country of birth.
+
+[[https://github.com/protegeproject/mapping-master/blob/master/doc/img/Persons.png]]
+
+Using an existing OWL ontology defining the classes <tt>Person</tt> and <tt>Country</tt> and the object property <tt>hasCountryOfBirth</tt> we would like Mapping Master to create individuals for all persons and countries listed in the spreadsheet.
+
+We can do this as follows with the following two Mapping Master expressions:
+
+  Individual: @A* 
+
+  Individual: @B*
+
+
+A more complex example of using Mapping Master from within the Cellfie plugin can be found [https://github.com/protegeproject/cellfie-plugin/wiki/Grocery-Tutorial here].  
+A full description of the Mapping Master DSL can be found [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL here].
+
 === Publications ===
 
 * M.J. O'Connor, C. Halaschek-Wiener, M. A. Musen [https://www.researchgate.net/publication/221466911_Mapping_Master_A_Flexible_Approach_for_Mapping_Spreadsheets_to_OWL Mapping Master: A Flexible Approach for Mapping Spreadsheets to OWL] 9th International Semantic Web Conference ([http://iswc2010.semanticweb.org/ ISWC]), Shanghai, China, 2010. 

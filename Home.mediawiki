@@ -16,12 +16,14 @@ Using an existing OWL ontology defining the classes <tt>Person</tt> and <tt>Coun
 We can do this creation with the following two Mapping Master expressions:
 
   Individual: @A* 
+    Types: Person
 
   Individual: @B*
+    Types: Country
 
 As described in [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL language definition], 
-the <tt>@</tt> symbol is used here to specify a range of spreadsheet cells. 
-A new individual is created using the content of each resolved cell as the individual name.
+the <tt>@</tt> symbol is used here to denote a reference and is followed by a location specification for one or more cells in a spreadsheet. 
+A new individual is created using the content of each resolved cell as the name of each individual.
 
 We would also like to use the object property <tt>hasCountryOfBirth</tt> to establish relationships between persons and their country of birth. 
 We can express this using the following Mapping Master expression:

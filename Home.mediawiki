@@ -23,7 +23,8 @@ We can do this creation with the following two Mapping Master expressions:
 
 As described in [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL language definition], 
 the <tt>@</tt> symbol is used here to denote a reference and is followed by a location specification for one or more cells in a spreadsheet. 
-A new individual is created using the content of each resolved cell as the name of each individual.
+Here, the wildcard character is used to indicate that the expression should be iterated over all rows in the associated column.
+A new individual is created using the content of each resolved cell and the cell content is used to name each individual.
 
 We would also like to use the object property <tt>hasCountryOfBirth</tt> to establish relationships between persons and their country of birth. 
 We can express this using the following Mapping Master expression:

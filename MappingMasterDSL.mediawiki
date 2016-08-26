@@ -480,7 +480,24 @@ Mapping Master currently supports the following datatypes:
 
 Mapping Master has several directives to customize the IRI creation process.
 
-Document: <tt>mm:iri</tt>, <tt>mm:camelCaseEncode</tt>, <tt>mm:snakeCaseEncode</tt>, <tt>mm:uuidEncode</tt>, <tt>mm:hashEncode</tt>
+<table style="width:100%">
+  <tr>
+    <th>Directive</th>
+    <th>Explanation</th> 
+  </tr>
+  <tr><td><tt>mm:iri</tt></td> 
+  <td>
+  Use the resolved reference value to generate an IRI. 
+  An error will be thrown if the generated value does not represent a valid IRI. 
+  </td></tr>
+  <tr><td><tt>mm:camelCaseEncode</tt></td> 
+  <td>
+   </td></tr>
+  <tr>
+  <td><tt>mm:snakeCaseEncode</tt></td> <td> </td></tr>
+  <tr><td><tt>mm:uuidEncode</tt></td> <td> </td></tr>
+  <tr><td><tt>mm:hashEncode</tt></td> <td> </td></tr>
+</table>
 
 === Missing Value Handling ===
 

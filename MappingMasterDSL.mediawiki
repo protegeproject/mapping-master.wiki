@@ -338,7 +338,7 @@ single function can be used.
 <tt>decimalFormat</tt> and <tt>printf</tt> support formatting of textual and numerical content.
 Their behavior follows the standard Java specifications for the [https://docs.oracle.com/javase/tutorial/java/data/numberformat.html DecimalFormat] class and the <tt>String.format</tt> method.
 
-<tt>mm:decimalFormat</tt> can use used as follows:
+<tt>mm:decimalFormat</tt> can be used as follows:
 
   Individual: Fred Facts: hasSalary @A1(mm:decimalFormat("###,###.00", @A1))
 

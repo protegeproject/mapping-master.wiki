@@ -585,7 +585,7 @@ For example, an expression that iterates over the grid D4 to G6 to create an
 individual of class <tt>Sale</tt> for each cell can be written:
 
   Individual: @** 
-  Types: Sale **
+  Types: Sale
 
 This expression can be extended to assign property values to these
 individuals:

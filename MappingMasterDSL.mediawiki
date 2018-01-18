@@ -382,7 +382,7 @@ Which is also equivalent to:
 
 The <tt>mm:replace</tt> and <tt>mm:replaceAll</tt> functions follow from the
 associated methods in the standard Java
-[http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html String] class.
+[http://download.oracle.com/javase/8/docs/api/java/lang/String.html String] class.
 
 For example, to remove all non alphanumeric characters from a cell before
 assignment, the <tt>mm:replaceAll</tt> function can be used as follows:
@@ -420,8 +420,8 @@ function:
 
 A similar approach can be used to selectively extract values from referenced
 cells. A regular expression
-[http://download.oracle.com/javase/tutorial/essential/regex/groups.html
-capturing groups] clause is provided and can be used in any position in a
+[http://download.oracle.com/javase/tutorial/essential/regex/groups.html capturing groups] 
+clause is provided and can be used in any position in a
 value specification clause. This clause is contained in a quoted string
 enclosed by square parenthesis. For example, if cell A5 in a spreadsheet
 contains the string "Pfizer:Zyvox" but only the text following the ':'
@@ -467,7 +467,7 @@ function:
   Facts: hasForename @A2(mm:capturing("(\S+)")
 
 The syntax of capturing expressions follows that supported by the Java
-[https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html Pattern] class.
+[https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html Pattern] class.
 
 === Literals ===
 

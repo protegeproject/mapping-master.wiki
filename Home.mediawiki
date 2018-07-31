@@ -1,7 +1,7 @@
 MappingMaster is an open source library that can be used to transform the content of spreadsheets to OWL ontologies. It has two primary components:
 
 * '''Domain Specific Language''' Mappings in MappingMaster are specified using a domain specific language (DSL). This DSL is documented [https://github.com/protegeproject/mapping-master/wiki/MappingMasterDSL here].
-* '''Cellfie Plugin for Protege 5''' A new import tool for spreadsheet based on the MappingMaster's DSL specification. An introduction to the tool is documented [https://github.com/protegeproject/cellfie-plugin/wiki here]. 
+* '''Cellfie Plugin for Protege 5''' An import tool for spreadsheet based on the MappingMaster's DSL specification. An introduction to the tool is documented [https://github.com/protegeproject/cellfie-plugin/wiki here]. 
 
 === Getting Started ===
 

@@ -378,6 +378,20 @@ Which is also equivalent to:
 
    Class: @A1(rdf:ID=mm:printf("A_%s", @A1))
 
+=== Nesting Functions ===
+
+Note that functions cannot be directly nested inside other functions. For example, we cannot directly convert a value to upper case using the <tt>mm:toUpperCase</tt> function and then use an enclosing the <tt>mm:prepend</tt> function:
+
+    Class: @A1(mm:prepend("_", mm:toUpperCase)) # THIS IS NOT ALLOWED
+
+However, parameters to functions can include references, which themselves can contain functions, so we can indirectly nest. For example, the previous upper case followed by a prepend operations could be written as follows using this approach:
+
+    Class: @A1(mm:prepend("_", @A1(mm:toUpperCase)))
+
+The <tt>mm:printf</tt> function can also be very useful when performing complex combinations of operations. For example, the previous upper case followed by a prepend operations could be written as follows using <tt>mm:printf</tt>:
+
+    Class: @A1(mm:printf("_%s", @A1(mm:toUpperCase)))
+
 === Replacing Characters ===
 
 The <tt>mm:replace</tt> and <tt>mm:replaceAll</tt> functions follow from the

@@ -1,17 +1,22 @@
 ## Introduction
-MappingMaster has a domain-specific language to specify the mapping rule between the cells in the spreadsheet and the OWL axiom construct. The language construct is based on the [OWL2 Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/)
+MappingMaster has a template processor to combine a template string with values provided in a spreadsheet to produce OWL axioms. The template string is written in [OWL2 Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/) with the addition of having a _cell reference symbol_ to indicate the value's location in the spreadsheet. We often called our template string as the transformation rule.
 
+A typical MappingMaster transformation rule:
+```
+Class: @A1
+   SubClassOf: Activity
+```
+
+Given the following spreadsheet:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/selfie-cell-example.png)
+
+Will produce the following:
 ```
 Class: Selfie
    SubClassOf: Activity
 ```
-The text above shows an example of an OWL SubClassOf axiom written in the Manchester syntax, stating "selfie is a kind of activity". The Transformation Rule Language extends the Manchester syntax to support reference notations that are used to map cells in the spreadsheet to a position in the OWL axiom.
-
-```
-Class: @A1
-  SubClassOf: Activity
-```
-If we apply this transformation rule to a spreadsheet with a value "Selfie" in the cell A1, then we are going to have the same subclass-of axiom shown earlier.
+We are going to provide more information about the features of the language in the following sections.
 
 ## Syntax
 

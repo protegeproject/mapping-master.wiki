@@ -117,58 +117,93 @@ Class: Honey
 ## Directives
 TBA
 
-## Syntax
-The Transformation Rule language supports two constructs: 1) _class frame_ and 2) _individual frame_, representing the building blocks of [class axioms](https://www.w3.org/TR/owl-ref/#Class) and [individual axioms](https://www.w3.org/TR/owl-ref/#Individual) in OWL, respectively.
+## Grammar
+The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
 
-### Class frame
+| Construct            | Syntax            | Example             |
+| -------------------- | ----------------- | ------------------- |
+| non-terminal symbols | normal font       | ClassExpression     |
+| terminal symbols     | single-quoted     | 'Class:'            |
+| zero or more         | curly braces      | { ClassExpression } |
+| zero or one          | square brackets   | [ ClassExpression ] |
+| alternative          | vertical bar      | IRI | Literal       |
+| grouping             | parentheses       | ( ClassExpression ) |
 
-#### CLASS DECLARATION AXIOM
+We defined the MappingMaster transformation rule grammar as the following:
+```
+transformationRule ::= ruleExpression
 
-```
-Class: [ IRI | Literal | CellReference ]
-```
+ruleExpression ::= classFrame | individualFrame
 
-#### SUBCLASSOF AXIOM
+classFrame ::= classDeclaration 
+      { subClasses
+        | equivalentClasses
+        | annotationAssertions }
 
-_1. With an atomic class_
+classDeclaration ::= 'Class:' atomicClass
 
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ]
-```
+subClasses ::= 'SubClassOf:' classExpression { ',' classExpression }
 
-_2. With a property-some-values expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] some [ IRI | Literal | CellReference ]
-```
+equivalentClasses ::= 'EquivalentTo:' classExpression { ',' classExpression }
 
-_3. With a property-all-values expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] only [ IRI | Literal | CellReference ]
-```
+annotationAssertions ::= 'Annotations:' annotation { ',' annotation }
 
-_4. With a property-has-values expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] value [ IRI | Literal | CellReference ]
-```
+classExpression ::= atomicClass
+      | restriction
+      | '(' classExpressionList ')'
+      | '{' objectList '}'
 
-_5. With a property-exact-cardinality expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] exactly [ Integer | CellReference ] 
-```
+restriction ::= propertySomeValue
+      | propertyOnlyValue
+      | propertyHasValue
+      | propertyExactCardinalty
+      | propertyMinCardinality
+      | propertyMaxCardinality
 
-_6. With a property-min-cardinality expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] min [ Integer | CellReference ]
-```
+propertySomeValue ::= property 'some' filler
 
-_7. With a property-max-cardinality expression_
-```
-Class: [ IRI | Literal | CellReference ]
-   SubClassOf: [ IRI | Literal | CellReference ] max [ Integer | CellReference ]
+propertyOnlyValue ::= property 'only' filler
+
+propertyHasValue ::= property 'value' value
+
+propertyExactCardinality ::= property 'exactly' cardinalityValue [ filler ]
+
+propertyMinCardinality ::= property 'min' cardinalityValue [ filler ]
+
+propertyMaxCardinality ::= property 'max' cardinalityValue [ filler ]
+
+property ::= iri | prefixedName | cellReference
+
+filler ::= datatype
+      | iri
+      | prefixedName
+      | literal
+      | cellReference
+      | '(' classExpressionList ')'
+      | '{' objectList '}'
+
+value ::= iri
+      | prefixedName
+      | literal
+      | cellReference
+
+classExpressionList ::= unionOfClassExpression | 'not' classExpression
+
+unionOfClassExpression ::= intersectionOfClassExpression { 'or' intersectionOfClassExpression }
+
+intersectionOfClassExpression ::= classExpression { 'and' classExpression }
+
+entityList ::= entity { ',' entity }
+
+entity ::= iri | prefixedName | cellReference
+
+atomicClass ::= iri | prefixedName | cellReference
+
+annotation ::= annotationProperty annotationValue
+
+annotationValue ::= iri | literal | cellReference
+
+cardinalityValue ::= integer | cellReference
+
+literal ::= integer | float | string | boolean
 ```

@@ -97,7 +97,7 @@ Class: WheatFlour
 
 **4. TABLE-RELATIVE REFERENCES**
 
-A table-relative reference puts the asterisk in both row and column positions. MappingMaster will read the cells per column.
+A table-relative reference puts the asterisk in both row and column positions. MappingMaster will scan the cell range by taking a column, iterating over its cells, and repeat until reaching the last column.
 
 _Transformation rule_:
 ```

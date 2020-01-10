@@ -25,8 +25,7 @@ We are going to provide more information about the features of the language in t
 ## Cell Reference
 Cell references are indicated by the `@` prefix. `@A1` is a cell reference, as is `@B*`, `@*2` and `@**`. The asterisk (*) symbol represents a wildcard to be replaced by a valid character given a cell range. Using these examples, let's talk about the different types of cell references.
 
-**1. ABSOLUTE REFERENCES**
-
+### Absolute references
 The most basic cell reference type is the absolute reference. A `@A1` reference points to a cell in the spreadsheet that is located at the intersection of column A and row 1. The MappingMaster processor will look at this coordinate and fetch the value before it finally replaces the symbol with the value in the rule string.
 
 _Transformation rule_:
@@ -43,8 +42,7 @@ _Output_:
 Class: Wheat
 ```
 
-**2. ROW-RELATIVE REFERENCES**
-
+### Row-relative references
 _Relative_ references need a _cell range_ to operate. A cell range is a collection of selected cells and is defined by the reference of the upper-left cell (minimum value) and the reference of the lower-right cell (maximum value). MappingMaster supports only symmetrical ranges (square-shaped) instead of irregular ranges.
 
 An asterisk (*) is used to indicate relative references. A row-relative reference puts the asterisk sign in the row position.
@@ -54,9 +52,7 @@ _Transformation rule_:
 Class: @A*
 ```
 
-_Cell range_:
-
-A1 to A4
+_Cell range_: A1 to A4
 
 _Spreadsheet_:
 
@@ -70,8 +66,7 @@ Class: Flour
 Class: Bean
 ```
 
-**3. COLUMN-RELATIVE REFERENCES**
-
+### Column-relative references
 Similarly, a column-relative reference puts the asterisk sign in the column position.
 
 _Transformation rule_:
@@ -79,9 +74,7 @@ _Transformation rule_:
 Class: @*1
 ```
 
-_Cell range_:
-
-A1 to D1
+_Cell range_: A1 to D1
 
 _Spreadsheet_:
 
@@ -95,8 +88,7 @@ Class: RiceFlour
 Class: WheatFlour
 ```
 
-**4. TABLE-RELATIVE REFERENCES**
-
+### Table-relative references
 A table-relative reference puts the asterisk in both row and column positions. MappingMaster will scan the cell range by taking a column, iterating over its cells, and repeat until reaching the last column.
 
 _Transformation rule_:
@@ -104,9 +96,7 @@ _Transformation rule_:
 Class: @**
 ```
 
-_Cell range_:
-
-A1 to C3
+_Cell range_: A1 to C3
 
 _Spreadsheet_:
 
@@ -124,18 +114,61 @@ Class: Salt
 Class: Sugar
 Class: Honey
 ```
+## Directives
+TBA
 
 ## Syntax
-The Transformation Rule language supports two constructs: 1) class frame and 2) individual frame, representing the building blocks of [class axioms](https://www.w3.org/TR/owl-ref/#Class) and [individual axioms](https://www.w3.org/TR/owl-ref/#Individual) in OWL, respectively.
+The Transformation Rule language supports two constructs: 1) _class frame_ and 2) _individual frame_, representing the building blocks of [class axioms](https://www.w3.org/TR/owl-ref/#Class) and [individual axioms](https://www.w3.org/TR/owl-ref/#Individual) in OWL, respectively.
 
-### Class Frame
+### Class frame
 
-**1. Class Declaration**
+#### CLASS DECLARATION AXIOM
+
 ```
 Class: [ IRI | Literal | CellReference ]
 ```
 
+#### SUBCLASSOF AXIOM
 
-## Directives
+_1. With an atomic class_
 
-## Grammar
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ]
+```
+
+_2. With a property-some-values expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] some [ IRI | Literal | CellReference ]
+```
+
+_3. With a property-all-values expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] only [ IRI | Literal | CellReference ]
+```
+
+_4. With a property-has-values expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] value [ IRI | Literal | CellReference ]
+```
+
+_5. With a property-exact-cardinality expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] exactly [ Integer | CellReference ] 
+```
+
+_6. With a property-min-cardinality expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] min [ Integer | CellReference ]
+```
+
+_7. With a property-max-cardinality expression_
+```
+Class: [ IRI | Literal | CellReference ]
+   SubClassOf: [ IRI | Literal | CellReference ] max [ Integer | CellReference ]
+```

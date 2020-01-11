@@ -129,7 +129,8 @@ The grammar for the transformation rules is defined using a standard BNF notatio
 | alternative          | vertical bar      | IRI | Literal       |
 | grouping             | parentheses       | ( ClassExpression ) |
 
-We defined the MappingMaster transformation rule grammar as the following:
+### Transformation Rules
+
 ```
 transformationRule ::= ruleExpression
 
@@ -147,6 +148,8 @@ subClasses ::= 'SubClassOf:' classExpression { ',' classExpression }
 equivalentClasses ::= 'EquivalentTo:' classExpression { ',' classExpression }
 
 annotationAssertions ::= 'Annotations:' annotation { ',' annotation }
+
+annotation ::= property value
 
 classExpression ::= atomicClass
       | restriction
@@ -182,11 +185,6 @@ filler ::= datatype
       | '(' classExpressionList ')'
       | '{' objectList '}'
 
-value ::= iri
-      | prefixedName
-      | literal
-      | cellReference
-
 classExpressionList ::= unionOfClassExpression | 'not' classExpression
 
 unionOfClassExpression ::= intersectionOfClassExpression { 'or' intersectionOfClassExpression }
@@ -199,11 +197,83 @@ entity ::= iri | prefixedName | cellReference
 
 atomicClass ::= iri | prefixedName | cellReference
 
-annotation ::= annotationProperty annotationValue
-
-annotationValue ::= iri | literal | cellReference
+value ::= iri | prefixedName | literal | cellReference
 
 cardinalityValue ::= integer | cellReference
 
+cellReference ::= '@' cellCoordinate [ '(' { directive } [ builtinFunction ] ')' ]
+
 literal ::= integer | float | string | boolean
+```
+
+### Directives
+```
+directive ::= prefixDirective
+      | namespaceDirective
+      | languageDirective
+      | referenceType
+      | valueType
+      | datatypeType
+      | iriEncoding
+      | shiftDirection
+      | orderIfCellEmpty
+      | orderOfEntityAbsent
+
+prefixDirective ::= 'mm:Prefix=' string
+
+namespaceDirective ::= 'mm:Namespace=' string
+
+languageDirective ::= 'xml:lang=' string
+
+referenceType ::= 'Class'
+      | 'Individual'
+      | 'ObjectProperty'
+      | 'DataProperty'
+      | 'AnnotationProperty'
+      | 'Literal'
+      | 'Datatype'
+
+valueType ::= 'IRI' | 'TERM'
+
+datatypeType ::= 'xsd:string'
+      | 'xsd:decimal' 
+      | 'xsd:byte'
+      | 'xsd:short'
+      | 'xsd:integer'
+      | 'xsd:long'
+      | 'xsd:float'
+      | 'xsd:double'
+      | 'xsd:boolean'
+      | 'xsd:dateTime'
+      | 'xsd:time'
+      | 'xsd:duration'
+      | 'xsd:date'
+      | 'rdf:PlainLiteral'
+
+iriEncoding ::= 'mm:noEncode'
+      | 'mm:camelCaseEncode'
+      | 'mm:snakeCaseEncode'
+      | 'mm:uuidEncode'
+      | 'mm:hashEncode'
+
+shiftDirection ::= 'mm:noShift'
+      | 'mm:shiftUp'
+      | 'mm:shiftDown'
+      | 'mm:shiftLeft'
+      | 'mm:shiftRight'
+
+orderIfCellEmpty ::= 'mm:createIfCellEmpty'
+      | 'mm:ignoreIfCellEmpty'
+      | 'mm:warningIfCellEmpty'
+      | 'mm:errorIfCellEmpty'
+
+orderOfEntityAbsent ::= 'mm:createIfEntityAbsent'
+      | 'mm:ignoreIfEntityAbsent'
+      | 'mm:warningIfEntityAbsent' 
+      | 'mm:errorIfEntityAbsent'
+```
+
+### Builtin Functions
+```
+builtinFunction ::= 
 ```

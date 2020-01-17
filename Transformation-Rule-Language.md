@@ -276,4 +276,21 @@ orderOfEntityAbsent ::= 'mm:createIfEntityAbsent'
 ### Builtin Functions
 ```
 builtinFunction ::= 
+      ( 'mm:toUpperCase'
+        | 'mm:toLowerCase'
+        | 'mm:trim'
+        | 'mm:printf'
+        | 'mm:decimalFormat'
+        | 'mm:capturing'
+        | 'mm:reverse'
+        | 'mm:replace'
+        | 'mm:replaceAll'
+        | 'mm:replaceFirst'
+        | 'mm:append'
+        | 'mm:prepend'
+      ) [ '(' argumentList ')']
+
+argumentList ::= argument { ',' argument }
+
+argument ::= cellReference | literal
 ```

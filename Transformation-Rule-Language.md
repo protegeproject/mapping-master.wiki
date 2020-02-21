@@ -25,7 +25,7 @@ We are going to provide more information about the features of the language in t
 ## Cell Reference
 Cell references are indicated by the `@` prefix. `@A1` is a cell reference, as is `@B*`, `@*2` and `@**`. The asterisk (*) symbol represents a wildcard to be replaced by a valid character given a cell range. Using these examples, let's talk about the different types of cell references.
 
-### Absolute references
+### ■ Absolute references
 The most basic cell reference type is the absolute reference. A `@A1` reference points to a cell in the spreadsheet that is located at the intersection of column A and row 1. The MappingMaster processor will look at this coordinate and fetch the value before it finally replaces the symbol with the value in the rule string.
 
 _Transformation rule_:
@@ -42,7 +42,7 @@ _Output_:
 Class: Wheat
 ```
 
-### Row-relative references
+### ■ Row-relative references
 _Relative_ references need a _cell range_ to operate. A cell range is a collection of selected cells and is defined by the reference of the upper-left cell (minimum value) and the reference of the lower-right cell (maximum value). MappingMaster supports only symmetrical ranges (square-shaped) instead of irregular ranges.
 
 An asterisk (*) is used to indicate relative references. A row-relative reference puts the asterisk sign in the row position.
@@ -66,7 +66,7 @@ Class: Flour
 Class: Bean
 ```
 
-### Column-relative references
+### ■ Column-relative references
 Similarly, a column-relative reference puts the asterisk sign in the column position.
 
 _Transformation rule_:
@@ -88,7 +88,7 @@ Class: RiceFlour
 Class: WheatFlour
 ```
 
-### Table-relative references
+### ■ Table-relative references
 A table-relative reference puts the asterisk in both row and column positions. MappingMaster will scan the cell range by taking a column, iterating over its cells, and repeat until reaching the last column.
 
 _Transformation rule_:
@@ -115,7 +115,68 @@ Class: Sugar
 Class: Honey
 ```
 ## Directives
-TBA
+Directives are the special parameters or keywords that contain an instruction to alter the default settings of MappingMaster's transformation operation. The parameters include prefix assignment, language selection, IRI encoding selection, and many more.
+
+A directive always comes after the use of a cell reference, e.g., `@A2(mm:snakeCaseEncode)`.
+
+### ■ Prefix assignment
+| Symbol                 | Type          | Note                                                                    |
+| ---------------------- | ------------- | ------------------------------------------------------------------------|
+| `mm:Prefix="<value>"`  | Parameter     | The expected value is a valid prefix that is already known by Protege.  |
+
+_Transformation rule_:
+```
+Class: @A1(mm:Prefix="ex")
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cellref-absolute-reference.png)
+
+_Output_:
+```
+Class: ex:Wheat
+```
+
+### ■ Language selection
+| Symbol                 | Type          | Note                                                          |
+| ---------------------- | ------------- | --------------------------------------------------------------|
+| `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes))  |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: schema:description @C1(xml:lang="en")
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/introduction-rule-example.png)
+
+
+_Output_:
+```
+Class: :LotusBiscoffCookiesItem
+   Annotations: schema: description "For decades, Lotus Biscoff Cookies [...] to be served on airplanes."@en,
+```
+
+### ■ Reference typing
+| Symbol                | Type      | Note                                          |
+| --------------------- | --------- | --------------------------------------------- |
+| `Class`               | Keyword   | Cast the value as an OWL Class                |
+| `Individual`          | Keyword   | Cast the value as an OWL Individual           |
+| `ObjectProperty`      | Keyword   | Cast the value as an OWL Object Property      |
+| `DataProperty`        | Keyword   | Cast the value as an OWL Data Property        |
+| `AnnotationProperty`  | Keyword   | Cast the value as an OWL Annotation Property  |
+| `Literal`             | Keyword   | Cast the value as an OWL Literal              |
+| `Datatype`            | Keyword   | Cast the value as an OWL Datatype             |
+
+### ■ Value typing
+### ■ Datatype assignment
+### ■ IRI encoding selection
+### ■ Shift direction selection
+### ■ Order if cell empty option
+### ■ Order if entity absent option
 
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
@@ -129,7 +190,7 @@ The grammar for the transformation rules is defined using a standard BNF notatio
 | alternative          | vertical bar      | IRI | Literal       |
 | grouping             | parentheses       | ( ClassExpression ) |
 
-### Transformation Rules
+### ■ Transformation Rules
 
 ```
 transformationRule ::= ruleExpression
@@ -206,10 +267,9 @@ cellReference ::= '@' cellCoordinate [ '(' { directive } [ builtinFunction ] ')'
 literal ::= integer | float | string | boolean
 ```
 
-### Directives
+### ■ Directives
 ```
 directive ::= prefixDirective
-      | namespaceDirective
       | languageDirective
       | referenceType
       | valueType
@@ -217,11 +277,9 @@ directive ::= prefixDirective
       | iriEncoding
       | shiftDirection
       | orderIfCellEmpty
-      | orderOfEntityAbsent
+      | orderIfEntityAbsent
 
 prefixDirective ::= 'mm:Prefix=' string
-
-namespaceDirective ::= 'mm:Namespace=' string
 
 languageDirective ::= 'xml:lang=' string
 
@@ -267,13 +325,13 @@ orderIfCellEmpty ::= 'mm:createIfCellEmpty'
       | 'mm:warningIfCellEmpty'
       | 'mm:errorIfCellEmpty'
 
-orderOfEntityAbsent ::= 'mm:createIfEntityAbsent'
+orderIfEntityAbsent ::= 'mm:createIfEntityAbsent'
       | 'mm:ignoreIfEntityAbsent'
       | 'mm:warningIfEntityAbsent' 
       | 'mm:errorIfEntityAbsent'
 ```
 
-### Builtin Functions
+### ■ Builtin Functions
 ```
 builtinFunction ::= 
       ( 'mm:toUpperCase'

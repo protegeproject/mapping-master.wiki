@@ -17,7 +17,7 @@ Will produce the following axioms:
 ```
 Class: :LotusBiscoffCookiesItem
    SubClassOf: GroceryItem, containsFoodStuff some BiscoffCookie
-   Annotations: schema:description "For decades, Lotus Biscoff Cookies [...] to be served on airplanes."@en,
+   Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
                 schema:image http://i.imgur.com/E2DQvDy.jpg
 ```
 We are going to provide more information about the features of the language in the following sections.
@@ -131,11 +131,11 @@ Class: @A1(mm:Prefix="ex")
 
 _Spreadsheet_:
 
-![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cellref-absolute-reference.png)
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
 
 _Output_:
 ```
-Class: ex:Wheat
+Class: ex:BiscoffCookie
 ```
 
 ### ■ Language selection
@@ -146,18 +146,18 @@ Class: ex:Wheat
 _Transformation rule_:
 ```
 Class: @A1
-   Annotations: schema:description @C1(xml:lang="en")
+   Annotations: schema:description @C2(xml:lang="en")
 ```
 
 _Spreadsheet_:
 
-![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/introduction-rule-example.png)
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
 
 
 _Output_:
 ```
-Class: :LotusBiscoffCookiesItem
-   Annotations: schema: description "For decades, Lotus Biscoff Cookies [...] to be served on airplanes."@en,
+Class: :BiscoffCookie
+   Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
 ```
 
 ### ■ Reference typing
@@ -170,6 +170,23 @@ Class: :LotusBiscoffCookiesItem
 | `AnnotationProperty`  | Keyword   | Cast the value as an OWL Annotation Property  |
 | `Literal`             | Keyword   | Cast the value as an OWL Literal              |
 | `Datatype`            | Keyword   | Cast the value as an OWL Datatype             |
+
+_Transformation rule_:
+```
+Individual: @A1
+   Facts: @B7(ObjectProperty) @C7
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+
+_Output_:
+```
+Class: :BiscoffCookie
+   Facts: :isSoldBy :CostcoPaloAlto
+```
 
 ### ■ Value typing
 ### ■ Datatype assignment

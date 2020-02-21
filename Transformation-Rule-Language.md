@@ -141,7 +141,7 @@ Class: ex:BiscoffCookie
 ### ■ Language assignment
 | Symbol                 | Type          | Note                                                          |
 | -----------------------| ------------- | --------------------------------------------------------------|
-| `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes))  |
+| `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)).  |
 
 _Transformation rule_:
 ```
@@ -161,15 +161,15 @@ Class: BiscoffCookie
 ```
 
 ### ■ Entity casting
-| Symbol                | Type      | Note                                         |
-| --------------------- | --------- | -------------------------------------------- |
-| `Class`               | Keyword   | Cast the cell as an OWL Class                |
-| `Individual`          | Keyword   | Cast the cell as an OWL Individual           |
-| `ObjectProperty`      | Keyword   | Cast the cell as an OWL Object Property      |
-| `DataProperty`        | Keyword   | Cast the cell as an OWL Data Property        |
-| `AnnotationProperty`  | Keyword   | Cast the cell as an OWL Annotation Property  |
-| `Literal`             | Keyword   | Cast the cell as an OWL Literal              |
-| `Datatype`            | Keyword   | Cast the cell as an OWL Datatype             |
+| Symbol                | Type      | Note                                          |
+| --------------------- | --------- | --------------------------------------------- |
+| `Class`               | Keyword   | Cast the cell as an OWL Class.                |
+| `Individual`          | Keyword   | Cast the cell as an OWL Individual.           |
+| `ObjectProperty`      | Keyword   | Cast the cell as an OWL Object Property.      |
+| `DataProperty`        | Keyword   | Cast the cell as an OWL Data Property.        |
+| `AnnotationProperty`  | Keyword   | Cast the cell as an OWL Annotation Property.  |
+| `Literal`             | Keyword   | Cast the cell as an OWL Literal.              |
+| `Datatype`            | Keyword   | Cast the cell as an OWL Datatype.             |
 
 _Transformation rule_:
 ```
@@ -189,10 +189,10 @@ Class: BiscoffCookie
 ```
 
 ### ■ Value casting
-| Symbol                | Type      | Note                                      |
-| --------------------- | --------- | ----------------------------------------- |
-| `IRI`                 | Keyword   | Cast the cell as an IRI                   |
-| `Literal`             | Keyword   | Cast the cell as a literal value          |
+| Symbol                | Type      | Note                                       |
+| --------------------- | --------- | ------------------------------------------ |
+| `IRI`                 | Keyword   | Cast the cell as an IRI.                   |
+| `Literal`             | Keyword   | Cast the cell as a literal value.          |
 
 _Transformation rule_:
 ```
@@ -212,22 +212,22 @@ Class: BiscoffCookie
 ```
 
 ### ■ Datatype casting
-| Symbol                | Type      | Note                                      |
-| --------------------- | --------- | ----------------------------------------- |
-| `xml:string`          | Keyword   | Cast the cell as a string-typed value     |
-| `xsd:decimal`         | Keyword   | Cast the cell as a decimal-typed value    |
-| `xsd:byte`            | Keyword   | Cast the cell as a byte-typed value       |
-| `xsd:short`           | Keyword   | Cast the cell as a short-typed value      |
-| `xsd:integer`         | Keyword   | Cast the cell as an integer-typed value   |
-| `xsd:long`            | Keyword   | Cast the cell as a long-typed value       |
-| `xsd:float`           | Keyword   | Cast the cell as a float-typed value      |
-| `xsd:double`          | Keyword   | Cast the cell as a double-typed value     |
-| `xsd:boolean`         | Keyword   | Cast the cell as a boolean-typed value    |
-| `xsd:dateTime`        | Keyword   | Cast the cell as a datetime-typed value   |
-| `xsd:time`            | Keyword   | Cast the cell as a time-typed value       |
-| `xsd:duration`        | Keyword   | Cast the cell as a duration-typed value   |
-| `xsd:date`            | Keyword   | Cast the cell as a date-typed value       |
-| `rdf:PlainLiteral`    | Keyword   | Cast the cell as a plain literal-typed value    |
+| Symbol                | Type      | Note                                       |
+| --------------------- | --------- | ------------------------------------------ |
+| `xml:string`          | Keyword   | Cast the cell as a string-typed value.     |
+| `xsd:decimal`         | Keyword   | Cast the cell as a decimal-typed value.    |
+| `xsd:byte`            | Keyword   | Cast the cell as a byte-typed value.       |
+| `xsd:short`           | Keyword   | Cast the cell as a short-typed value.      |
+| `xsd:integer`         | Keyword   | Cast the cell as an integer-typed value.   |
+| `xsd:long`            | Keyword   | Cast the cell as a long-typed value.       |
+| `xsd:float`           | Keyword   | Cast the cell as a float-typed value.      |
+| `xsd:double`          | Keyword   | Cast the cell as a double-typed value.     |
+| `xsd:boolean`         | Keyword   | Cast the cell as a boolean-typed value.    |
+| `xsd:dateTime`        | Keyword   | Cast the cell as a datetime-typed value.   |
+| `xsd:time`            | Keyword   | Cast the cell as a time-typed value.       |
+| `xsd:duration`        | Keyword   | Cast the cell as a duration-typed value.   |
+| `xsd:date`            | Keyword   | Cast the cell as a date-typed value.       |
+| `rdf:PlainLiteral`    | Keyword   | Cast the cell as a plain literal-typed value.    |
 
 _Transformation rule_:
 ```
@@ -247,12 +247,12 @@ Individual: BiscoffCookie
 ```
 
 ### ■ IRI encoding
-| Symbol                | Type      | Note                                        |
-| --------------------- | --------- | ------------------------------------------- |
-| `mm:camelCaseEncode`  | Keyword   | Rewrite the value in a camelCase format     |
-| `mm:snakeCaseEncode`  | Keyword   | Rewrite the value in a snake_case format    |
-| `mm:uuidEncode`       | Keyword   | Rewrite the _cell address_ in a UUID format |
-| `mm:hashEncode`       | Keyword   | Rewrite the value in a hash string format   |
+| Symbol                | Type      | Note                                         |
+| --------------------- | --------- | -------------------------------------------- |
+| `mm:camelCaseEncode`  | Keyword   | Rewrite the value in a camelCase format.     |
+| `mm:snakeCaseEncode`  | Keyword   | Rewrite the value in a snake_case format.    |
+| `mm:uuidEncode`       | Keyword   | Rewrite the _cell address_ in a UUID format. |
+| `mm:hashEncode`       | Keyword   | Rewrite the value in a hash string format.   |
 
 _Transformation rule_:
 ```
@@ -269,12 +269,12 @@ Class: Biscoff_Cookie
 ```
 
 ### ■ Shift direction
-| Symbol          | Type      | Note                                          |
-| ----------------| --------- | --------------------------------------------- |
-| `mm:shiftUp`    | Keyword   | Move the cursor upward until it finds a value |
-| `mm:shiftDown`  | Keyword   | Move the cursor down until it finds a value   |
-| `mm:shiftLeft`  | Keyword   | Move the cursor left until it finds a value   |
-| `mm:shiftRight` | Keyword   | Move the cursor right until it finds a value  |
+| Symbol          | Type      | Note                                           |
+| ----------------| --------- | ---------------------------------------------- |
+| `mm:shiftUp`    | Keyword   | Move the cursor upward until it finds a value. |
+| `mm:shiftDown`  | Keyword   | Move the cursor down until it finds a value.   |
+| `mm:shiftLeft`  | Keyword   | Move the cursor left until it finds a value.   |
+| `mm:shiftRight` | Keyword   | Move the cursor right until it finds a value.  |
 
 _Transformation rule_:
 ```
@@ -293,10 +293,10 @@ Class: BiscoffCookie
 ### ■ Order if cell empty
 | Symbol                  | Type      | Note                                                              |
 | ----------------------- | --------- | ----------------------------------------------------------------- |
-| `mm:createIfCellEmpty`  | Keyword   | Create an entity (using the UUID encoding) when the cursor gets an empty cell |
-| `mm:ignoreIfCellEmpty`  | Keyword   | Don't create any entity when the cursor gets an empty cell  |
-| `mm:warningIfCellEmpty` | Keyword   | Log a warning message when the cursor gets an empty cell   |
-| `mm:errorIfCellEmpty`   | Keyword   | Log an error message and stop the operation when the cursor gets an empty cell |
+| `mm:createIfCellEmpty`  | Keyword   | Create an entity (using the UUID encoding) when the cursor gets an empty cell. |
+| `mm:ignoreIfCellEmpty`  | Keyword   | Don't create any entity when the cursor gets an empty cell.  |
+| `mm:warningIfCellEmpty` | Keyword   | Log a warning message when the cursor gets an empty cell.   |
+| `mm:errorIfCellEmpty`   | Keyword   | Log an error message and stop the operation when the cursor gets an empty cell. |
 
 _Transformation rule_:
 ```
@@ -315,10 +315,10 @@ Class: 8de0b2e9-5413-3215-91d0-1cf84a8834fa
 ### ■ Order if entity absent
 | Symbol                  | Type      | Note                                                              |
 | ----------------------- | --------- | ----------------------------------------------------------------- |
-| `mm:createIfEntityAbsent`  | Keyword   | Create a new entity if the cell contains an entity that doesn't exist yet in the ontology  |
-| `mm:ignoreIfEntityAbsent`  | Keyword   | Don't create any entity if the cell contains an entity that doesn't exist yet in the ontology  |
-| `mm:warningIfEntityAbsent` | Keyword   | Log a warning message if the cell contains an entity that doesn't exist yet in the ontology   |
-| `mm:errorIfEntityAbsent`   | Keyword   | Log an error message and stop the operation if the cell contains an entity that doesn't exist yet in the ontology |
+| `mm:createIfEntityAbsent`  | Keyword   | Create a new entity if the cell contains an entity that doesn't exist yet in the ontology.  |
+| `mm:ignoreIfEntityAbsent`  | Keyword   | Don't create any entity if the cell contains an entity that doesn't exist yet in the ontology.  |
+| `mm:warningIfEntityAbsent` | Keyword   | Log a warning message if the cell contains an entity that doesn't exist yet in the ontology.   |
+| `mm:errorIfEntityAbsent`   | Keyword   | Log an error message and stop the operation if the cell contains an entity that doesn't exist yet in the ontology. |
 
 _Transformation rule_:
 ```

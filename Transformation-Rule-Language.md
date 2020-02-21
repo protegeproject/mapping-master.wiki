@@ -322,7 +322,7 @@ Class: 8de0b2e9-5413-3215-91d0-1cf84a8834fa
 
 _Transformation rule_:
 ```
-Class: @A6(mm:ignoreIfEntityAbsent)
+Class: @A1(mm:ignoreIfEntityAbsent)
 ```
 
 _Spreadsheet_:

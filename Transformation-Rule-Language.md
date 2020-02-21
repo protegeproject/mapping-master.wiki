@@ -291,7 +291,48 @@ Class: BiscoffCookie
 ```
 
 ### ■ Order if cell empty
+| Symbol                  | Type      | Note                                                              |
+| ----------------------- | --------- | ----------------------------------------------------------------- |
+| `mm:createIfCellEmpty`  | Keyword   | Create an entity (using the UUID encoding) when the cursor gets an empty cell |
+| `mm:ignoreIfCellEmpty`  | Keyword   | Don't create any entity when the cursor gets an empty cell  |
+| `mm:warningIfCellEmpty` | Keyword   | Log a warning message when the cursor gets an empty cell   |
+| `mm:errorIfCellEmpty`   | Keyword   | Log an error message and stop the operation when the cursor gets an empty cell |
+
+_Transformation rule_:
+```
+Class: @A6(mm:createIfCellEmpty)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: 8de0b2e9-5413-3215-91d0-1cf84a8834fa
+```
+
 ### ■ Order if entity absent
+| Symbol                  | Type      | Note                                                              |
+| ----------------------- | --------- | ----------------------------------------------------------------- |
+| `mm:createIfEntityAbsent`  | Keyword   | Create a new entity if the cell contains an entity that doesn't exist yet in the ontology  |
+| `mm:ignoreIfEntityAbsent`  | Keyword   | Don't create any entity if the cell contains an entity that doesn't exist yet in the ontology  |
+| `mm:warningIfEntityAbsent` | Keyword   | Log a warning message if the cell contains an entity that doesn't exist yet in the ontology   |
+| `mm:errorIfEntityAbsent`   | Keyword   | Log an error message and stop the operation if the cell contains an entity that doesn't exist yet in the ontology |
+
+_Transformation rule_:
+```
+Class: @A6(mm:ignoreIfEntityAbsent)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+(None)
+```
 
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.

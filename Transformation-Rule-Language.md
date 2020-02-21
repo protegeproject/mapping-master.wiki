@@ -138,7 +138,7 @@ _Output_:
 Class: ex:BiscoffCookie
 ```
 
-### ■ Language selection
+### ■ Language assignment
 | Symbol                 | Type          | Note                                                          |
 | -----------------------| ------------- | --------------------------------------------------------------|
 | `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes))  |
@@ -160,16 +160,16 @@ Class: :BiscoffCookie
    Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
 ```
 
-### ■ Reference typing
-| Symbol                | Type      | Note                                          |
-| --------------------- | --------- | --------------------------------------------- |
-| `Class`               | Keyword   | Cast the value as an OWL Class                |
-| `Individual`          | Keyword   | Cast the value as an OWL Individual           |
-| `ObjectProperty`      | Keyword   | Cast the value as an OWL Object Property      |
-| `DataProperty`        | Keyword   | Cast the value as an OWL Data Property        |
-| `AnnotationProperty`  | Keyword   | Cast the value as an OWL Annotation Property  |
-| `Literal`             | Keyword   | Cast the value as an OWL Literal              |
-| `Datatype`            | Keyword   | Cast the value as an OWL Datatype             |
+### ■ Entity casting
+| Symbol                | Type      | Note                                         |
+| --------------------- | --------- | -------------------------------------------- |
+| `Class`               | Keyword   | Cast the cell as an OWL Class                |
+| `Individual`          | Keyword   | Cast the cell as an OWL Individual           |
+| `ObjectProperty`      | Keyword   | Cast the cell as an OWL Object Property      |
+| `DataProperty`        | Keyword   | Cast the cell as an OWL Data Property        |
+| `AnnotationProperty`  | Keyword   | Cast the cell as an OWL Annotation Property  |
+| `Literal`             | Keyword   | Cast the cell as an OWL Literal              |
+| `Datatype`            | Keyword   | Cast the cell as an OWL Datatype             |
 
 _Transformation rule_:
 ```
@@ -188,8 +188,64 @@ Class: :BiscoffCookie
    Facts: :isSoldBy :CostcoPaloAlto
 ```
 
-### ■ Value typing
-### ■ Datatype assignment
+### ■ Value casting
+| Symbol                | Type      | Note                                      |
+| --------------------- | --------- | ----------------------------------------- |
+| `IRI`                 | Keyword   | Cast the cell as an IRI                   |
+| `Literal`             | Keyword   | Cast the cell as a literal value          |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: schema:image @C3(IRI)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+
+_Output_:
+```
+Class: :BiscoffCookie
+   Annotations: schema:image <http://i.imgur.com/E2DQvDy.jpg>
+```
+
+### ■ Datatype casting
+| Symbol                | Type      | Note                                      |
+| --------------------- | --------- | ----------------------------------------- |
+| `xml:string`          | Keyword   | Cast the cell as a string-typed value     |
+| `xsd:decimal`         | Keyword   | Cast the cell as a decimal-typed value    |
+| `xsd:byte`            | Keyword   | Cast the cell as a byte-typed value       |
+| `xsd:short`           | Keyword   | Cast the cell as a short-typed value      |
+| `xsd:integer`         | Keyword   | Cast the cell as an integer-typed value   |
+| `xsd:long`            | Keyword   | Cast the cell as a long-typed value       |
+| `xsd:float`           | Keyword   | Cast the cell as a float-typed value      |
+| `xsd:double`          | Keyword   | Cast the cell as a double-typed value     |
+| `xsd:boolean`         | Keyword   | Cast the cell as a boolean-typed value    |
+| `xsd:dateTime`        | Keyword   | Cast the cell as a datetime-typed value   |
+| `xsd:time`            | Keyword   | Cast the cell as a time-typed value       |
+| `xsd:duration`        | Keyword   | Cast the cell as a duration-typed value   |
+| `xsd:date`            | Keyword   | Cast the cell as a date-typed value       |
+| `rdf:PlainLiteral`    | Keyword   | Cast the cell as a plain literal-typed value    |
+
+_Transformation rule_:
+```
+Individual: @A1
+   Facts: hasTotalFat @C4(xsd:integer)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+
+_Output_:
+```
+Individual: :BiscoffCookie
+   Facts: :hasTotalFat 6
+```
+
 ### ■ IRI encoding selection
 ### ■ Shift direction selection
 ### ■ Order if cell empty option
@@ -204,7 +260,7 @@ The grammar for the transformation rules is defined using a standard BNF notatio
 | terminal symbols     | single-quoted     | `'Class:'`            |
 | zero or more         | curly braces      | `{ ClassExpression }` |
 | zero or one          | square brackets   | `[ ClassExpression ]` |
-| alternative          | vertical bar      | `IRI | Literal`       |
+| alternative          | vertical bar      | `IRI \| Literal`       |
 | grouping             | parentheses       | `( ClassExpression )` |
 
 ### ■ Transformation Rules
@@ -286,21 +342,21 @@ literal ::= integer | float | string | boolean
 
 ### ■ Directives
 ```
-directive ::= prefixDirective
-      | languageDirective
-      | referenceType
-      | valueType
-      | datatypeType
+directive ::= prefixAssignment
+      | languageAssignment
+      | entityCast
+      | valueCast
+      | datatypeCast
       | iriEncoding
       | shiftDirection
       | orderIfCellEmpty
       | orderIfEntityAbsent
 
-prefixDirective ::= 'mm:Prefix=' string
+prefixAssignment ::= 'mm:Prefix=' string
 
-languageDirective ::= 'xml:lang=' string
+languageAssignment ::= 'xml:lang=' string
 
-referenceType ::= 'Class'
+entityCast ::= 'Class'
       | 'Individual'
       | 'ObjectProperty'
       | 'DataProperty'
@@ -308,9 +364,9 @@ referenceType ::= 'Class'
       | 'Literal'
       | 'Datatype'
 
-valueType ::= 'IRI' | 'TERM'
+valueCast ::= 'IRI' | 'Literal'
 
-datatypeType ::= 'xsd:string'
+datatypeCast ::= 'xsd:string'
       | 'xsd:decimal' 
       | 'xsd:byte'
       | 'xsd:short'

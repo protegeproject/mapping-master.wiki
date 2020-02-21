@@ -140,7 +140,7 @@ Class: ex:BiscoffCookie
 
 ### ■ Language selection
 | Symbol                 | Type          | Note                                                          |
-| ---------------------- | ------------- | --------------------------------------------------------------|
+| -----------------------| ------------- | --------------------------------------------------------------|
 | `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes))  |
 
 _Transformation rule_:
@@ -198,14 +198,14 @@ Class: :BiscoffCookie
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
 
-| Construct            | Syntax            | Example             |
-| -------------------- | ----------------- | ------------------- |
-| non-terminal symbols | normal font       | ClassExpression     |
-| terminal symbols     | single-quoted     | 'Class:'            |
-| zero or more         | curly braces      | { ClassExpression } |
-| zero or one          | square brackets   | [ ClassExpression ] |
-| alternative          | vertical bar      | IRI | Literal       |
-| grouping             | parentheses       | ( ClassExpression ) |
+| Construct            | Syntax            | Example               |
+| -------------------- | ----------------- | --------------------- |
+| non-terminal symbols | normal font       | `ClassExpression`     |
+| terminal symbols     | single-quoted     | `'Class:'`            |
+| zero or more         | curly braces      | `{ ClassExpression }` |
+| zero or one          | square brackets   | `[ ClassExpression ]` |
+| alternative          | vertical bar      | `IRI | Literal`       |
+| grouping             | parentheses       | `( ClassExpression )` |
 
 ### ■ Transformation Rules
 

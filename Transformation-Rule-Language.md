@@ -15,7 +15,7 @@ Given the following spreadsheet:
 
 Will produce the following axioms:
 ```
-Class: :LotusBiscoffCookiesItem
+Class: LotusBiscoffCookiesItem
    SubClassOf: GroceryItem, containsFoodStuff some BiscoffCookie
    Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
                 schema:image http://i.imgur.com/E2DQvDy.jpg
@@ -156,7 +156,7 @@ _Spreadsheet_:
 
 _Output_:
 ```
-Class: :BiscoffCookie
+Class: BiscoffCookie
    Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
 ```
 
@@ -184,8 +184,8 @@ _Spreadsheet_:
 
 _Output_:
 ```
-Class: :BiscoffCookie
-   Facts: :isSoldBy :CostcoPaloAlto
+Class: BiscoffCookie
+   Facts: isSoldBy CostcoPaloAlto
 ```
 
 ### ■ Value casting
@@ -207,7 +207,7 @@ _Spreadsheet_:
 
 _Output_:
 ```
-Class: :BiscoffCookie
+Class: BiscoffCookie
    Annotations: schema:image <http://i.imgur.com/E2DQvDy.jpg>
 ```
 
@@ -242,14 +242,56 @@ _Spreadsheet_:
 
 _Output_:
 ```
-Individual: :BiscoffCookie
-   Facts: :hasTotalFat 6
+Individual: BiscoffCookie
+   Facts: hasTotalFat 6
 ```
 
-### ■ IRI encoding selection
-### ■ Shift direction selection
-### ■ Order if cell empty option
-### ■ Order if entity absent option
+### ■ IRI encoding
+| Symbol                | Type      | Note                                        |
+| --------------------- | --------- | ------------------------------------------- |
+| `mm:camelCaseEncode`  | Keyword   | Rewrite the value in a camelCase format     |
+| `mm:snakeCaseEncode`  | Keyword   | Rewrite the value in a snake_case format    |
+| `mm:uuidEncode`       | Keyword   | Rewrite the _cell address_ in a UUID format |
+| `mm:hashEncode`       | Keyword   | Rewrite the value in a hash string format   |
+
+_Transformation rule_:
+```
+Class: @A1(mm:snakeCase)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: Biscoff_Cookie
+```
+
+### ■ Shift direction
+| Symbol          | Type      | Note                                          |
+| ----------------| --------- | --------------------------------------------- |
+| `mm:shiftUp`    | Keyword   | Move the cursor upward until it finds a value |
+| `mm:shiftDown`  | Keyword   | Move the cursor down until it finds a value   |
+| `mm:shiftLeft`  | Keyword   | Move the cursor left until it finds a value   |
+| `mm:shiftRight` | Keyword   | Move the cursor right until it finds a value  |
+
+_Transformation rule_:
+```
+Class: @A6(mm:shiftUp)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+```
+
+### ■ Order if cell empty
+### ■ Order if entity absent
 
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
@@ -381,14 +423,12 @@ datatypeCast ::= 'xsd:string'
       | 'xsd:date'
       | 'rdf:PlainLiteral'
 
-iriEncoding ::= 'mm:noEncode'
-      | 'mm:camelCaseEncode'
+iriEncoding ::= 'mm:camelCaseEncode'
       | 'mm:snakeCaseEncode'
       | 'mm:uuidEncode'
       | 'mm:hashEncode'
 
-shiftDirection ::= 'mm:noShift'
-      | 'mm:shiftUp'
+shiftDirection ::= 'mm:shiftUp'
       | 'mm:shiftDown'
       | 'mm:shiftLeft'
       | 'mm:shiftRight'

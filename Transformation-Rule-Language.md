@@ -312,28 +312,6 @@ _Output_:
 Class: 8de0b2e9-5413-3215-91d0-1cf84a8834fa
 ```
 
-### ■ Order if entity absent
-| Symbol                  | Type      | Note                                                              |
-| ----------------------- | --------- | ----------------------------------------------------------------- |
-| `mm:createIfEntityAbsent`  | Keyword   | Create a new entity if the cell contains an entity that doesn't exist yet in the ontology.  |
-| `mm:ignoreIfEntityAbsent`  | Keyword   | Don't create any entity if the cell contains an entity that doesn't exist yet in the ontology.  |
-| `mm:warningIfEntityAbsent` | Keyword   | Log a warning message if the cell contains an entity that doesn't exist yet in the ontology.   |
-| `mm:errorIfEntityAbsent`   | Keyword   | Log an error message and stop the operation if the cell contains an entity that doesn't exist yet in the ontology. |
-
-_Transformation rule_:
-```
-Class: @A1(mm:ignoreIfEntityAbsent)
-```
-
-_Spreadsheet_:
-
-![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
-
-_Output_:
-```
-(None)
-```
-
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
 
@@ -433,7 +411,6 @@ directive ::= prefixAssignment
       | iriEncoding
       | shiftDirection
       | orderIfCellEmpty
-      | orderIfEntityAbsent
 
 prefixAssignment ::= 'mm:Prefix=' string
 
@@ -478,11 +455,6 @@ orderIfCellEmpty ::= 'mm:createIfCellEmpty'
       | 'mm:ignoreIfCellEmpty'
       | 'mm:warningIfCellEmpty'
       | 'mm:errorIfCellEmpty'
-
-orderIfEntityAbsent ::= 'mm:createIfEntityAbsent'
-      | 'mm:ignoreIfEntityAbsent'
-      | 'mm:warningIfEntityAbsent' 
-      | 'mm:errorIfEntityAbsent'
 ```
 
 ### ■ Builtin Functions

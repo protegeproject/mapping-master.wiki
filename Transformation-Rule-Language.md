@@ -160,17 +160,17 @@ Class: BiscoffCookie
    Annotations: schema:description "For decades, Lotus Biscoff [...] to be served on airplanes."@en,
 ```
 
-### ■ Entity casting
-| Symbol                | Type      | Note                                                  |
-| --------------------- | --------- | ----------------------------------------------------- |
-| `Class`               | Keyword   | Cast the cell's value as an OWL Class.                |
-| `Individual`          | Keyword   | Cast the cell's value as an OWL Individual.           |
-| `ObjectProperty`      | Keyword   | Cast the cell's value as an OWL Object Property.      |
-| `DataProperty`        | Keyword   | Cast the cell's value as an OWL Data Property.        |
-| `AnnotationProperty`  | Keyword   | Cast the cell's value as an OWL Annotation Property.  |
-| `Literal`             | Keyword   | Cast the cell's value as an OWL Literal.              |
-| `Datatype`            | Keyword   | Cast the cell's value as an OWL Datatype.             |
-| `IRI`                 | Keyword   | Cast the cell's value as an IRI.                      |
+### ■ Entity indicator
+| Symbol                | Type      | Note                                              |
+| --------------------- | --------- | ------------------------------------------------- |
+| `Class`               | Keyword   | Indicate the cell as an OWL Class.                |
+| `Individual`          | Keyword   | Indicate the cell as an OWL Individual.           |
+| `ObjectProperty`      | Keyword   | Indicate the cell as an OWL Object Property.      |
+| `DataProperty`        | Keyword   | Indicate the cell as an OWL Data Property.        |
+| `AnnotationProperty`  | Keyword   | Indicate the cell as an OWL Annotation Property.  |
+| `Literal`             | Keyword   | Indicate the cell as an OWL Literal.              |
+| `Datatype`            | Keyword   | Indicate the cell as an OWL Datatype.             |
+| `IRI`                 | Keyword   | Indicate the cell as an IRI.                      |
 
 _Transformation rule_:
 ```
@@ -189,11 +189,11 @@ Class: BiscoffCookie
    Facts: isSoldBy CostcoPaloAlto
 ```
 
-### ■ Value casting
-| Symbol                | Type      | Note                                       |
-| --------------------- | --------- | ------------------------------------------ |
-| `mm:entityIRI`        | Keyword   | Cast the cell's value as an IRI.           |
-| `mm:entityTerm`       | Keyword   | Cast the cell's value as a prefixed name.  |
+### ■ Value type indicator
+| Symbol            | Type      | Note                                         |
+| ----------------- | --------- | -------------------------------------------- |
+| `mm:entityIRI`    | Keyword   | Indicate the entity name in an IRI           |
+| `mm:entityTerm`   | Keyword   | Indicate the entity name in a prefixed name. |
 
 _Transformation rule_:
 ```

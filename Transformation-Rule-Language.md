@@ -161,15 +161,16 @@ Class: BiscoffCookie
 ```
 
 ### ■ Entity casting
-| Symbol                | Type      | Note                                          |
-| --------------------- | --------- | --------------------------------------------- |
-| `Class`               | Keyword   | Cast the cell as an OWL Class.                |
-| `Individual`          | Keyword   | Cast the cell as an OWL Individual.           |
-| `ObjectProperty`      | Keyword   | Cast the cell as an OWL Object Property.      |
-| `DataProperty`        | Keyword   | Cast the cell as an OWL Data Property.        |
-| `AnnotationProperty`  | Keyword   | Cast the cell as an OWL Annotation Property.  |
-| `Literal`             | Keyword   | Cast the cell as an OWL Literal.              |
-| `Datatype`            | Keyword   | Cast the cell as an OWL Datatype.             |
+| Symbol                | Type      | Note                                                  |
+| --------------------- | --------- | ----------------------------------------------------- |
+| `Class`               | Keyword   | Cast the cell's value as an OWL Class.                |
+| `Individual`          | Keyword   | Cast the cell's value as an OWL Individual.           |
+| `ObjectProperty`      | Keyword   | Cast the cell's value as an OWL Object Property.      |
+| `DataProperty`        | Keyword   | Cast the cell's value as an OWL Data Property.        |
+| `AnnotationProperty`  | Keyword   | Cast the cell's value as an OWL Annotation Property.  |
+| `Literal`             | Keyword   | Cast the cell's value as an OWL Literal.              |
+| `Datatype`            | Keyword   | Cast the cell's value as an OWL Datatype.             |
+| `IRI`                 | Keyword   | Cast the cell's value as an IRI.                      |
 
 _Transformation rule_:
 ```
@@ -191,8 +192,8 @@ Class: BiscoffCookie
 ### ■ Value casting
 | Symbol                | Type      | Note                                       |
 | --------------------- | --------- | ------------------------------------------ |
-| `IRI`                 | Keyword   | Cast the cell as an IRI.                   |
-| `Literal`             | Keyword   | Cast the cell as a literal value.          |
+| `mm:entityIRI`        | Keyword   | Cast the cell's value as an IRI.           |
+| `mm:entityTerm`       | Keyword   | Cast the cell's value as a prefixed name.  |
 
 _Transformation rule_:
 ```

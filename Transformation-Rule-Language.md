@@ -175,7 +175,7 @@ Class: BiscoffCookie
 _Transformation rule_:
 ```
 Individual: @A1
-   Annotations: @B3 @C3(IRI)
+   Annotations: schema:image @C3(IRI)
 ```
 
 _Spreadsheet_:

@@ -175,7 +175,7 @@ Class: BiscoffCookie
 _Transformation rule_:
 ```
 Individual: @A1
-   Facts: @B7(ObjectProperty) @C7
+   Annotations: @B3 @C3(IRI)
 ```
 
 _Spreadsheet_:
@@ -186,7 +186,7 @@ _Spreadsheet_:
 _Output_:
 ```
 Class: BiscoffCookie
-   Facts: isSoldBy CostcoPaloAlto
+   Facts: schema:image http://i.imgur.com/E2DQvDy.jpg
 ```
 
 ### ■ Value type indicator
@@ -198,7 +198,7 @@ Class: BiscoffCookie
 _Transformation rule_:
 ```
 Class: @A1
-   Annotations: schema:image @C3(IRI)
+   Annotations: @B7(ObjectProperty) @C7(mm:entityIRI)
 ```
 
 _Spreadsheet_:
@@ -209,7 +209,7 @@ _Spreadsheet_:
 _Output_:
 ```
 Class: BiscoffCookie
-   Annotations: schema:image <http://i.imgur.com/E2DQvDy.jpg>
+   Annotations: isSoldBy <http://example.org/stores/Costco_Palo_Alto>
 ```
 
 ### ■ Datatype casting

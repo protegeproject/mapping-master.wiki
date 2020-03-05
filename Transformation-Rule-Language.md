@@ -115,14 +115,12 @@ Class: Sugar
 Class: Honey
 ```
 ## Directives
-Directives are the special parameters or keywords that contain an instruction to alter the default settings of MappingMaster's transformation operation. The parameters include prefix assignment, language selection, IRI encoding selection, and many more.
-
-A directive always comes after the use of a cell reference, e.g., `@A2(mm:snakeCaseEncode)`.
+Directives are the special parameterized commands or keywords that will set the behavior of the MappingMaster's data transformation operation. A directive always comes after the use of a cell reference, e.g., `@A2(mm:snakeCaseEncode)`, and users can have none or many directives.
 
 ### ■ Prefix assignment
 | Symbol                 | Type          | Note                                                                    |
 | ---------------------- | ------------- | ------------------------------------------------------------------------|
-| `mm:Prefix="<value>"`  | Parameter     | The expected value is a valid prefix that is already known by Protege.  |
+| `mm:Prefix="<value>"`  | Parameterized | The expected value is a valid prefix that is already known by Protege.  |
 
 _Transformation rule_:
 ```
@@ -141,7 +139,7 @@ Class: ex:BiscoffCookie
 ### ■ Language assignment
 | Symbol                 | Type          | Note                                                          |
 | -----------------------| ------------- | --------------------------------------------------------------|
-| `xml:lang="<value>"`   | Parameter     | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)).  |
+| `xml:lang="<value>"`   | Parameterized | The expected value is a valid languange code (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)).  |
 
 _Transformation rule_:
 ```
@@ -215,7 +213,7 @@ Class: BiscoffCookie
 ### ■ Datatype casting
 | Symbol                | Type      | Note                                       |
 | --------------------- | --------- | ------------------------------------------ |
-| `xml:string`          | Keyword   | Cast the cell as a string-typed value.     |
+| `xsd:string`          | Keyword   | Cast the cell as a string-typed value.     |
 | `xsd:decimal`         | Keyword   | Cast the cell as a decimal-typed value.    |
 | `xsd:byte`            | Keyword   | Cast the cell as a byte-typed value.       |
 | `xsd:short`           | Keyword   | Cast the cell as a short-typed value.      |
@@ -312,6 +310,57 @@ _Output_:
 ```
 Class: 8de0b2e9-5413-3215-91d0-1cf84a8834fa
 ```
+## Built-in Functions
+The MappingMaster library has a number of functions that are always available for use, and they are called built-in functions. A function always comes after the directives in a cell reference, e.g., `@A2(Class mm:shiftUp mm:append("GO_"))`, and users can only assign a single function at the moment.
+
+## ■ To upper case
+| Symbol             | Type          | Description                                                   |
+| -------------------| ------------- | --------------------------------------------------------------|
+| `mm:toUpperCase`   | Keyword       | Convert the string value to upper case.                       |
+
+_Transformation rule_:
+```
+Class: @A6(mm:toUpperCase)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BISCOFFCOOKIE
+```
+
+### ■ To lower case
+| Symbol             | Type          | Description                                                   |
+| -------------------| ------------- | --------------------------------------------------------------|
+| `mm:toLowerCase`   | Keyword       | Convert the string value to lower case.                       |
+
+_Transformation rule_:
+```
+Class: @A6(mm:toLowerCase)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: biscoffcookie
+```
+
+### ■ Trim
+### ■ Printf
+### ■ Decimal format
+### ■ Capturing
+### ■ Reverse
+### ■ Replace
+### ■ Replace all
+### ■ Replace first
+### ■ Append
+### ■ Prepend
 
 ## Grammar
 The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.

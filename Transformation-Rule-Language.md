@@ -22,6 +22,44 @@ Class: LotusBiscoffCookiesItem
 ```
 We are going to provide more information about the features of the language in the following sections.
 
+***
+
+### Table of Content
+
+* [Cell Reference](#cell-reference)
+   * [Absolute references](#-absolute-references)
+   * [Row-relative references](#-row-relative-references)
+   * [Column-relative references](#-column-relative-references)
+   * [Table-relative references](#-table-relative-references)
+* [Directives](#directives)
+   * [Prefix assignment](#-prefix-assignment)
+   * [Language assignment](#-language-assignment)
+   * [Entity indicator](#-entity-indicator)
+   * [Value type indicator](#-value-type-indicator)
+   * [Datatype casting](#-datatype-casting)
+   * [IRI encoding](#-iri-encoding)
+   * [Shift direction](#-shift-direction)
+   * [Order if cell empty](#-order-if-cell-empty)
+* [Built-in Functions](#built-in-functions)
+   * [To upper case](#-to-upper-case)
+   * [To lower case](#-to-lower-case)
+   * [Trim](#-trim)
+   * [Printf](#-printf)
+   * [Decimal format](#-decimal-format)
+   * [Capturing](#-capturing)
+   * [Reverse](#-reverse)
+   * [Replace](#-replace)
+   * [Replace all](#-replace-all)
+   * [Replace first](#-replace-first)
+   * [Append](#-append)
+   * [Prepend](#-prepend)
+* [Grammar](#grammar)
+   * [Transformation Rules](#-transformation-rules)
+   * [Directives](#-directives)
+   * [Builtin Functions](#-builtin-functions) 
+
+***
+
 ## Cell Reference
 Cell references are indicated by the `@` prefix. `@A1` is a cell reference, as is `@B*`, `@*2` and `@**`. The asterisk (*) symbol represents a wildcard to be replaced by a valid character given a cell range. Using these examples, let's talk about the different types of cell references.
 
@@ -528,3 +566,4 @@ argumentList ::= argument { ',' argument }
 
 argument ::= cellReference | literal
 ```
+***

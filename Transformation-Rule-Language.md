@@ -1,4 +1,7 @@
 ## Introduction
+
+> *Note:* This wiki page is for MappingMaster v2.0 and it is not released yet
+
 MappingMaster has a template processor to combine a template string with values provided in a spreadsheet to produce OWL axioms. The template string is written in [OWL2 Manchester Syntax](https://www.w3.org/TR/owl2-manchester-syntax/) with the addition of having a _cell reference symbol_ to indicate the value's location in the spreadsheet. We often called our template string as the transformation rule.
 
 An example of a MappingMaster transformation rule:

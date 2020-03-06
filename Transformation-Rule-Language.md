@@ -53,7 +53,7 @@ We are going to provide more information about the features of the language in t
    * [Replace first](#-replace-first)
    * [Append](#-append)
    * [Prepend](#-prepend)
-* [Grammar](#grammar)
+* [Language Grammar](#language-grammar)
    * [Transformation Rules](#-transformation-rules)
    * [Directives](#-directives)
    * [Builtin Functions](#-builtin-functions) 
@@ -390,18 +390,57 @@ Class: biscoffcookie
 ```
 
 ### ■ Trim
-### ■ Printf
-### ■ Decimal format
-### ■ Capturing
-### ■ Reverse
-### ■ Replace
-### ■ Replace all
-### ■ Replace first
-### ■ Append
-### ■ Prepend
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:trim`   | Keyword       | Remove the leading and trailing spaces from a string          |
 
-## Grammar
-The grammar for the transformation rules is defined using a standard BNF notation, which is summarized in the table below.
+### ■ Printf
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:printf("formatted-string")` | Parameterized | The "formatted-string" must include `%s` format specifier to display the cell value. |
+
+### ■ Decimal format
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:decimalFormat("decimal-format")` | Parameterized | The "decimal-format" contains a formatting pattern to display a number string is a certain way. The special pattern characters can be found [here](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html). |
+
+### ■ Capturing
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:capturing("regex")` | Parameterized | Extract a sequence of characters that matches the regular expression ("regex").          |
+
+### ■ Reverse
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:reverse`   | Keyword       | Reverse the order of characters in a string.         |
+
+### ■ Replace
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:replace("old-char", "new-char")` | Parameterized | Replace all occurrence of "old-char" to the "new-char".  |
+
+### ■ Replace all
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:replace("regex", "replacement")` | Parameterized | Replace all the sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+
+### ■ Replace first
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:replace("regex", "replacement")` | Parameterized | Replace the first sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+
+### ■ Append
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:append("string")` | Parameterized | Concatenate the cell value after input "string".  |
+
+### ■ Prepend
+| Symbol      | Type          | Description                                                   |
+| ------------| ------------- | --------------------------------------------------------------|
+| `mm:prepend("string")` | Parameterized | Concatenate the cell value before the input "string".  |
+
+## Language Grammar
+The grammar for the transformation rule language is defined using a standard BNF notation, which is summarized in the table below.
 
 | Construct            | Syntax            | Example               |
 | -------------------- | ----------------- | --------------------- |

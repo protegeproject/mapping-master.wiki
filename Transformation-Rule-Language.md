@@ -358,7 +358,7 @@ The MappingMaster library has a number of functions that are always available fo
 
 _Transformation rule_:
 ```
-Class: @A6(mm:toUpperCase)
+Class: @A1(mm:toUpperCase)
 ```
 
 _Spreadsheet_:
@@ -377,7 +377,7 @@ Class: BISCOFFCOOKIE
 
 _Transformation rule_:
 ```
-Class: @A6(mm:toLowerCase)
+Class: @A1(mm:toLowerCase)
 ```
 
 _Spreadsheet_:
@@ -394,50 +394,206 @@ Class: biscoffcookie
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:trim`   | Keyword       | Remove the leading and trailing spaces from a string          |
 
+_Transformation rule_:
+```
+Class: @A1(mm:trim)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+```
+
 ### ■ Printf
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:printf("formatted-string")` | Parameterized | The "formatted-string" must include `%s` format specifier to display the cell value. |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:printf("%s Item"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "BiscoffCookie Item"
+```
 
 ### ■ Decimal format
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:decimalFormat("decimal-format")` | Parameterized | The "decimal-format" contains a formatting pattern to display a number string is a certain way. The special pattern characters can be found [here](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html). |
 
+_Transformation rule_:
+```
+Individual: @A1
+   Facts: hasTotalFat @C4(mm:decimalFormat("###.00"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Individual: BiscoffCookie
+   Facts: hasTotalFat 6.00
+```
+
 ### ■ Capturing
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:capturing("regex")` | Parameterized | Extract a sequence of characters that matches the regular expression ("regex").          |
+
+_Transformation rule_:
+```
+Individual: @A1
+   Facts: hasSodium @C6(mm:capturing("([0-9]+)"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Individual: BiscoffCookie
+   Facts: hasSodium 120
+```
 
 ### ■ Reverse
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:reverse`   | Keyword       | Reverse the order of characters in a string.         |
 
+_Transformation rule_:
+```
+Class: @A1(mm:reverse)
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: eikooCffocsiB
+```
+
 ### ■ Replace
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:replace("old-char", "new-char")` | Parameterized | Replace all occurrence of "old-char" to the "new-char".  |
 
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:replace("Cookie", "Biscuit"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "BiscoffBiscuit"
+```
+
 ### ■ Replace all
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
-| `mm:replace("regex", "replacement")` | Parameterized | Replace all the sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+| `mm:replaceAll("regex", "replacement")` | Parameterized | Replace all the sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:replaceAll("o", "a"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "BiscaffCaakie"
+```
 
 ### ■ Replace first
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
-| `mm:replace("regex", "replacement")` | Parameterized | Replace the first sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+| `mm:replaceFirst("regex", "replacement")` | Parameterized | Replace the first sequence of characters matching the regular expression ("regex") with the "replacement" string.  |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:replaceFirst("o", "a"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "BiscaffCookie"
+```
 
 ### ■ Append
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:append("string")` | Parameterized | Concatenate the cell value after input "string".  |
 
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:append(" Item"))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "BiscoffCookie Item"
+```
+
 ### ■ Prepend
 | Symbol      | Type          | Description                                                   |
 | ------------| ------------- | --------------------------------------------------------------|
 | `mm:prepend("string")` | Parameterized | Concatenate the cell value before the input "string".  |
+
+_Transformation rule_:
+```
+Class: @A1
+   Annotations: rdfs:label @C1(mm:prepend("Pack of "))
+```
+
+_Spreadsheet_:
+
+![](https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/mappingmaster/cell-example.png)
+
+_Output_:
+```
+Class: BiscoffCookie
+   Annotations: rdfs:label "Pack of BiscoffCookie"
+```
 
 ## Language Grammar
 The grammar for the transformation rule language is defined using a standard BNF notation, which is summarized in the table below.

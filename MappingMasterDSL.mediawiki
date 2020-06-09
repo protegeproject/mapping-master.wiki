@@ -10,7 +10,7 @@ The Manchester Syntax supports the declarative specification of OWL axioms.
 
 For example, a Manchester Syntax declaration of an OWL named class
 <tt>Gum</tt> that is a subclass of a named class called <tt>Product</tt> can
-be written using using a class declaration clause as:
+be written using a class declaration clause as:
 
   Class: Gum SubClassOf: Product 
 
@@ -201,13 +201,14 @@ is assigned its <tt>rdf:ID</tt> directly from the resolved reference value. Obvi
 this content must represent a valid identifier (spaces are not, allowed in
 <tt>rdf:ID</tt>s for example).
 
+
 Using <tt>rdfs:label</tt> encoding, an OWL entity resolved from a 
 reference is given an automatically generated URI and its
 <tt>rdfs:label</tt> annotation value is set to the resolved reference value.
 
-With location encoding, an OWL entity generated from a reference also
+With location encoding, an OWL entity generated from a reference is also
 given an automatically generated URI but in this case the
-resolved reference value are unused.
+resolved reference value is unused.
 
 The default naming encoding uses the <tt>rdfs:label</tt> annotation property.
 The default may also be changed globally.

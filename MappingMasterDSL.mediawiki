@@ -193,7 +193,7 @@ referencing OWL entities. The three primary strategies are to:
 
 * Using <tt>rdf:ID</tt>s to create or resolve OWL entities. 
 * Use <tt>rdfs:label</tt> annotations to create or resolve OWL entities 
-* Create OWL entities based on the location of a cell ignoring the resolved reference value. 
+* Create OWL entities based on the location of a cell ignoring the resolved reference value 
 
 
 With <tt>rdf:ID</tt> encoding, and OWL entity generated from a reference

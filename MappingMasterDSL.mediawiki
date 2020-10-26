@@ -1,4 +1,4 @@
-Mapping Master is a domain-specific language (DSL) that defines mappings from
+MappingMaster is a domain-specific language (DSL) that defines mappings from
 spreadsheet content to OWL ontologies. This language is based on the
 [http://www.w3.org/TR/owl2-manchester-syntax/ Manchester OWL
 Syntax], which is itself a DSL for describing OWL ontologies. 

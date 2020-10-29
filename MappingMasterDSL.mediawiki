@@ -535,10 +535,9 @@ keywords indicate that:
 * Expressions containing such empty cells should be processed (<tt>mm:ProcessIfEmptyLocation</tt>). 
 
 The last option allows processing of spreadsheets that may contain a large
-amount of missing values. The option indicates that the language processor
+number of missing values. The option indicates that the language processor
 should, if possible, conservatively drop the sub-expression containing the
 empty reference rather than dropping the entire expression.
-
 
 Consider, for example, the following expression declaring an individual from
 cell A5 of a spreadsheet and associating a property <tt>hasAge</tt> with it

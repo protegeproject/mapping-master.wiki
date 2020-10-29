@@ -156,8 +156,8 @@ the reference <tt>@A3</tt> could refer to an object, data, or annotation propert
 To deal with this situation, Mapping Master supports explicit entity type specification.
 Specifically, a reference may be optionally followed by a parenthesis-enclosed
 entity type specification to explicitly declare the type of referenced entity.
-This specification can indicate that the entity is a named OWL class, an OWL
-object, data or annotation property, an OWL named individual, or a data type. The
+This specification can indicate that the entity is an OWL named class, an OWL data or annotation property, 
+an OWL named individual, or a data type. The
 MappingMaster keywords to specify the types are the standard Manchester Syntax
 keywords <tt>Class</tt>, <tt>ObjectProperty</tt>, <tt>DataProperty</tt>, <tt>AnnotationProperty</tt> and
 <tt>Individual</tt>, plus any XSD type name (e.g., <tt>xsd:int</tt>).
